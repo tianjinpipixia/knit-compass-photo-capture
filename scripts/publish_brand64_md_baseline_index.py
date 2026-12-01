@@ -38,7 +38,7 @@ def valid_day(value: str) -> date:
 def check_record(item: dict) -> None:
     if not isinstance(item, dict) or not HEX40.fullmatch(str(item.get("bound_commit", ""))) or (
         not HEX64.fullmatch(str(item.get("canonical_manifest_sha256", "")))
-    ) or not str(item.get("collection_run_id", "")).isdigit():
+    ) or not (str(item.get("collection_run_id", "")).isdigit() or (re.fullmatch(r"m1-[0-9]{8}T[0-9]{6}-[a-f0-9]{8}", str(item.get("collection_run_id", ""))) and str(item["collection_run_id"])[3:11] == str(item.get("observation_date", "")).replace("-", ""))):
         raise ValueError("MD_BASELINE_RECORD_INVALID")
     valid_day(item.get("observation_date", ""))
 

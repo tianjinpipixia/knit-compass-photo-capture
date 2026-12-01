@@ -27,6 +27,15 @@ WORKFLOWS = ("run-brand64-official-direct-scan.yml", "monitor-brand64-daily-fres
 LABEL = "com.knitcompass.brand64-local"
 WATCH_LABEL = "com.knitcompass.brand64-freshness"
 JST = dt.timezone(dt.timedelta(hours=9))
+LOCAL_RUN = re.compile(r"m1-[0-9]{8}T[0-9]{6}-[a-f0-9]{8}\Z")
+INDEX_ORIGINAL_SHA = "d8d57a45045d0e616f14dcbd2526ead1f11f701ee90006ae968d415a306e18df"
+INDEX_FILE = "md-baseline-index.json"
+LEGACY_INDEX_CHECK = b'not str(item.get("collection_run_id", "")).isdigit()'
+LOCAL_INDEX_CHECK = (b'not (str(item.get("collection_run_id", "")).isdigit() or '
+                     b'(re.fullmatch(r"m1-[0-9]{8}T[0-9]{6}-[a-f0-9]{8}", '
+                     b'str(item.get("collection_run_id", ""))) and '
+                     b'str(item["collection_run_id"])[3:11] == '
+                     b'str(item.get("observation_date", "")).replace("-", "")))')
 
 
 def schedule_exists(content):
@@ -100,9 +109,42 @@ def assert_pilot(out, day):
     return counts
 
 
-def setup_git(root, folder, env, log, mode):
+def make_git(folder, env, log):
     def git(*args, read=False, at=None):
         return execute(["/usr/bin/git", *args], at or folder, env, log, capture=read)
+    return git
+
+
+def tools_for(checkout, env, log):
+    def python(script, *args, allowed=(0,)):
+        return execute([sys.executable, "-B", str(checkout/"scripts"/script), *map(str, args)],
+                       checkout, env, log, allowed=allowed)
+
+    def helper(code, *args):
+        return execute([sys.executable, "-B", "-c", code, *map(str, args)], checkout,
+                       dict(env, PYTHONPATH=str(checkout/"scripts")), log)
+    return python, helper
+
+
+def compatible_index(raw):
+    if digest(raw) != INDEX_ORIGINAL_SHA or raw.count(LEGACY_INDEX_CHECK) != 1:
+        raise ValueError("Unreviewed MD-index validator source")
+    return raw.replace(LEGACY_INDEX_CHECK, LOCAL_INDEX_CHECK, 1)
+
+
+def ensure_index_code(git, checkout):
+    path = "scripts/publish_brand64_md_baseline_index.py"
+    raw = git("show", f"{PIN}:{path}", read=True, at=checkout)
+    converted = compatible_index(raw)
+    target = checkout/path
+    if target.read_bytes() not in (raw, converted):
+        raise ValueError("Existing checkout index code changed")
+    if target.read_bytes() != converted:
+        target.write_bytes(converted)
+
+
+def setup_git(root, folder, env, log, mode):
+    git = make_git(folder, env, log)
 
     seed = root/"source"
     if not (seed/".git").is_dir():
@@ -133,21 +175,9 @@ def process_run(root, folder, mode, receipt, log):
     git, checkout, staging, initial = setup_git(root, folder, env, log, mode)
     day = receipt["date"]
     ready = folder/"observations"
-
-    def python(script, *args, allowed=(0,)):
-        return execute([sys.executable, "-B", str(checkout/"scripts"/script), *map(str, args)],
-                       checkout, env, log, allowed=allowed)
-
-    def helper(code, *args):
-        return execute([sys.executable, "-B", "-c", code, *map(str, args)], checkout,
-                       dict(env, PYTHONPATH=str(checkout/"scripts")), log)
-
-    def blob(commit, path, at):
-        return git("show", f"{commit}:{DIRECT}/{path}", read=True, at=at)
-
-    initial_manifest = json.loads(blob(initial, MANIFEST, staging))
+    python, helper = tools_for(checkout, env, log)
+    initial_manifest = json.loads(git("show", f"{initial}:{DIRECT}/{MANIFEST}", read=True, at=staging))
     initial_day = initial_manifest["observation_date"]
-    initial_count = int(initial_manifest["cumulative_unique_product_count"])
     if initial_day > day:
         raise ValueError("Feed contains a future observation; refusing to overwrite")
     if initial_day == day and mode != "pilot":
@@ -194,42 +224,97 @@ def process_run(root, folder, mode, receipt, log):
     python("brand64_daily_pipeline_binding.py", "create-publish", "--root", ready, "--date", day,
            "--collection-run-id", receipt["run_id"], "--collection-run-attempt", "1",
            "--collector-source-sha", PIN)
-    helper("import json, sys\n"
-           "from pathlib import Path\n"
-           "import publish_brand64_md_baseline_index as s\n"
-           "s.DIRECT=Path(sys.argv[1])\n"
-           "b=json.loads((s.DIRECT/'snapshot-binding.json').read_text())\n"
-           "print(json.dumps(s.publish_index(b, expected_run_id=sys.argv[2])))\n", ready, receipt["run_id"])
+    finish_prepared(folder, receipt, log, expected_initial=initial, coverage_rc=coverage_rc)
+
+
+def finish_prepared(folder, receipt, log, *, expected_initial=None, coverage_rc=None, prepare_only=False):
+    env = git_environment()
+    git = make_git(folder, env, log)
+    checkout, staging, ready = folder/"checkout", folder/"staging.git", folder/"observations"
+    day, run_id = receipt["date"], receipt["run_id"]
+    python, helper = tools_for(checkout, env, log)
+    def rev(ref, folder_path):
+        return git("rev-parse", ref, at=folder_path, read=True).decode().strip()
+    def blob(commit, path, at):
+        return git("show", f"{commit}:{DIRECT}/{path}", read=True, at=at)
+    if rev("HEAD", checkout) != PIN or Path(
+            git("remote", "get-url", "origin", at=checkout, read=True).decode().strip()).resolve() != staging:
+        raise ValueError("The interrupted checkout is not the verified staging checkout")
+    binding_commit = git("log", "-1", "--format=%H", FEED, "--", DIRECT+"/snapshot-binding.json",
+                         read=True, at=staging).decode().strip()
+    message = git("log", "-1", "--format=%s", binding_commit, read=True, at=staging).decode().strip()
+    if message != "Bind Brand64 daily snapshot to collection run "+run_id:
+        raise ValueError("Staging has no bound generation for this run")
+    initial = rev(binding_commit+"~2", staging)
+    if expected_initial is not None and initial != expected_initial:
+        raise ValueError("Local staging baseline changed")
+    initial_manifest = json.loads(blob(initial, MANIFEST, staging))
+    if initial_manifest["observation_date"] >= day:
+        raise ValueError("The original baseline must predate this collection")
+    binding_file = ready/"snapshot-binding.json"
+    binding = json.loads(binding_file.read_bytes())
+    if (binding_file.read_bytes() != blob(binding_commit, "snapshot-binding.json", staging) or
+            binding.get("collector_source_sha") != PIN):
+        raise ValueError("Prepared binding differs from the staged collection")
     python("brand64_daily_pipeline_binding.py", "verify", "--root", ready, "--date", day,
-           "--expected-collection-run-id", receipt["run_id"])
+           "--expected-collection-run-id", run_id)
     python("check_brand64_canonical_freshness.py", "--root", ready, "--max-age-days", 0)
     manifest = json.loads((ready/MANIFEST).read_text(encoding="utf-8"))
+    latest = json.loads((ready/"latest.json").read_text(encoding="utf-8"))
     count = int(manifest["cumulative_unique_product_count"])
+    initial_count = int(initial_manifest["cumulative_unique_product_count"])
     if count < initial_count:
         raise ValueError(f"Cumulative product count would drop: {initial_count} -> {count}")
 
-    staged_head = git("rev-parse", FEED, at=staging, read=True).decode().strip()
+    if rev(FEED, staging) == binding_commit:
+        ensure_index_code(git, checkout)
+        helper("import json, sys\n"
+               "from pathlib import Path\n"
+               "import publish_brand64_md_baseline_index as s\n"
+               "s.DIRECT=Path(sys.argv[1])\n"
+               "b=json.loads((s.DIRECT/'snapshot-binding.json').read_text())\n"
+               "print(json.dumps(s.publish_index(b, expected_run_id=sys.argv[2])))\n", ready, run_id)
+    staged_head = rev(FEED, staging)
+    if rev(staged_head+"^", staging) != binding_commit:
+        raise ValueError("Prepared index does not directly extend the bound generation")
+    index_blob = blob(staged_head, INDEX_FILE, staging)
+    index = json.loads(index_blob)
+    matching = [entry for entry in index["entries"] if entry["observation_date"] == day]
+    if (index["anchor_observation_date"] != day or len(matching) != 1 or
+            matching[0]["collection_run_id"] != run_id or matching[0]["bound_commit"] != binding_commit or
+            matching[0]["canonical_manifest_sha256"] != binding["canonical_manifest_sha256"]):
+        raise ValueError("Prepared index does not reference this exact binding")
+    if not (ready/INDEX_FILE).exists():
+        (ready/INDEX_FILE).write_bytes(index_blob)
     git("fetch", "--depth=4", "origin", FEED, at=checkout)
-    if git("rev-parse", "FETCH_HEAD", at=checkout, read=True).decode().strip() != staged_head:
+    if rev("FETCH_HEAD", checkout) != staged_head:
         raise ValueError("Local staging changed")
-    names = ("latest.json", "feed.json", MANIFEST, "snapshot-binding.json", "md-baseline-index.json")
+    names = ("latest.json", "feed.json", MANIFEST, "snapshot-binding.json", INDEX_FILE)
     for path in names:
         if (ready/path).read_bytes() != blob(staged_head, path, checkout):
             raise ValueError("Local publication is not the verified candidate: " + path)
+    receipt.update(product_count=count, base_commit=initial, staged_commit=staged_head,
+                   observed_products=latest["product_count"],
+                   observed_brands=latest["product_observed_brand_count"],
+                   coverage_exit=coverage_rc if coverage_rc is not None else (
+                       3 if latest["scan_status"] == "PARTIAL_COVERAGE" else 0),
+                   coverage_status=latest["scan_status"],
+                   manifest_sha256=digest((ready/MANIFEST).read_bytes()))
+    if prepare_only:
+        receipt.update(status="PREPARED_READBACK_PASS_NO_PRODUCTION_WRITE")
+        return
     live = git("ls-remote", "--exit-code", ORIGIN, FEED, at=checkout, read=True).decode().split()[0]
-    if live != initial:
+    if live not in {initial, staged_head}:
         raise RuntimeError("Feed changed concurrently. No remote write attempted.")
-    git("push", ORIGIN, f"{staged_head}:{FEED}", at=checkout)
+    if live != staged_head:
+        git("push", ORIGIN, f"{staged_head}:{FEED}", at=checkout)
     receipt.update(status="PUSHED_READBACK_PENDING", remote_commit=staged_head)
     git("fetch", "--depth=1", ORIGIN, FEED, at=checkout)
-    readback_head = git("rev-parse", "FETCH_HEAD", at=checkout, read=True).decode().strip()
+    readback_head = rev("FETCH_HEAD", checkout)
     if readback_head != staged_head or any(
             (ready/path).read_bytes() != blob(readback_head, path, checkout) for path in names):
         raise ValueError("Independent remote feed readback did not match")
-    receipt.update(status="REMOTE_FEED_READBACK_PASS",
-                   date=day, product_count=count, coverage_exit=coverage_rc,
-                   coverage_status=latest["scan_status"],
-                   manifest_sha256=digest((ready/MANIFEST).read_bytes()))
+    receipt.update(status="REMOTE_FEED_READBACK_PASS")
 
 
 def process_monitor(root, folder, receipt, log):
@@ -288,6 +373,10 @@ def main():
     modes = ap.add_mutually_exclusive_group(required=True)
     for mode in ("pilot", "first-run", "daily", "monitor", "install"):
         modes.add_argument("--"+mode, dest="mode", action="store_const", const=mode)
+    modes.add_argument("--prepare-resume", metavar="RUN_ID",
+                       help="Validate and finish staging an interrupted run without writing remotely")
+    modes.add_argument("--resume", metavar="RUN_ID",
+                       help="Publish an existing validated generation with no further collection")
     ap.add_argument("--root", type=Path, default=Path.home()/"Developer/KnitCompassBrand64Runtime")
     args = ap.parse_args()
     if sys.platform != "darwin":
@@ -303,7 +392,10 @@ def main():
         install(root)
         return 0
     now = dt.datetime.now(JST)
-    run_id = now.strftime("m1-%Y%m%dT%H%M%S-")+uuid.uuid4().hex[:8]
+    resume_id = args.prepare_resume or args.resume
+    if resume_id is not None and not LOCAL_RUN.fullmatch(resume_id):
+        ap.error("Invalid M1 run ID")
+    run_id = resume_id or (now.strftime("m1-%Y%m%dT%H%M%S-")+uuid.uuid4().hex[:8])
     lock_name = "monitor.lock" if args.mode == "monitor" else "run.lock"
     with (root/lock_name).open("a") as lock:
         try:
@@ -312,13 +404,29 @@ def main():
             print("KC_BRAND64_ALREADY_RUNNING", file=sys.stderr)
             return 75
         folder = root/("monitor" if args.mode == "monitor" else "runs")/run_id
-        folder.mkdir(parents=True)
         receipt_path = folder/"receipt.json"
-        receipt = dict(run_id=run_id, date=str(now.date()), mode=args.mode,
-                       status="STARTED", source_sha=PIN, evidence_path=str(folder))
+        if resume_id:
+            receipt = json.loads(receipt_path.read_bytes())
+            if (receipt.get("run_id") != run_id or receipt.get("source_sha") != PIN or
+                    receipt.get("date") != str(now.date()) or receipt.get("status") not in {
+                        "FAILED_OR_HELD", "STARTED", "RESUMING", "PUSHED_READBACK_PENDING",
+                        "PREPARED_READBACK_PASS_NO_PRODUCTION_WRITE"}):
+                ap.error("The receipt is not a resumable run for the current observation day")
+            original = folder/"receipt.first-run.json"
+            if not original.exists():
+                original.write_bytes(receipt_path.read_bytes())
+            receipt.update(status="RESUMING", resumed=True)
+            receipt.pop("error", None)
+            receipt.pop("finished_jst", None)
+        else:
+            folder.mkdir(parents=True)
+            receipt = dict(run_id=run_id, date=str(now.date()), mode=args.mode,
+                           status="STARTED", source_sha=PIN, evidence_path=str(folder))
         emit(receipt_path, receipt)
         try:
-            if args.mode == "monitor":
+            if resume_id:
+                finish_prepared(folder, receipt, folder/"run.log", prepare_only=bool(args.prepare_resume))
+            elif args.mode == "monitor":
                 process_monitor(root, folder, receipt, folder/"run.log")
             else:
                 process_run(root, folder, args.mode, receipt, folder/"run.log")
