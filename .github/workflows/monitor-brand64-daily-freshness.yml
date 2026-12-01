@@ -1,8 +1,6 @@
 name: Monitor brand64 daily freshness
 
 "on":
-  schedule:
-    - cron: "40 21 * * *"
   pull_request:
     paths:
       - "config/brand64-active-brands.json"
