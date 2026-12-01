@@ -76,11 +76,16 @@ function ownerGate(r){
     target.pathname.startsWith('/cdn-cgi/access/login'),'OWNER_ACCESS_BOUNDARY_CHANGED');
 }
 function healthGate(r){
+  if(r.status===302){
+    ownerGate(r);
+    return 'ACCESS_PROTECTED';
+  }
   assert.ok(r.status===200,'WORKER_HEALTH_HTTP_'+r.status);
   assert.ok(/^application\/json(?:;|$)/i.test(r.type??''),'WORKER_HEALTH_NOT_JSON');
   let json;
   try{json=JSON.parse(r.body);}catch{throw Error('WORKER_HEALTH_INVALID_JSON');}
   assert.ok(json.product==='Knit Compass'&&json.version==='1.0.0'&&json.stage==='release','WRONG_WORKER');
+  return 'PUBLIC_RELEASE_HEALTH';
 }
 if(process.argv[2]==='--self-test'){
   const id='f7e327d7-0409-443f-bcdf-929c2b4c4ff1';
@@ -102,8 +107,10 @@ if(process.argv[2]==='--self-test'){
   ownerGate(parsed('',302,'text/html','https://knitcompass.cloudflareaccess.com/cdn-cgi/access/login/example'));
   assert.throws(()=>ownerGate(parsed('',200,'text/html')),/OWNER_ACCESS/);
   assert.throws(()=>ownerGate(parsed('',302,'text/html','https://other.test/login')),/OWNER_ACCESS/);
-  healthGate(parsed('{"product":"Knit Compass","version":"1.0.0","stage":"release"}',200,'application/json'));
-  assert.throws(()=>healthGate(parsed('Sign in',302,'text/html')),/WORKER_HEALTH_HTTP_302/);
+  assert.equal(healthGate(parsed('{"product":"Knit Compass","version":"1.0.0","stage":"release"}',200,'application/json')),'PUBLIC_RELEASE_HEALTH');
+  assert.equal(healthGate(parsed('Sign in',302,'text/html',
+    'https://knitcompass.cloudflareaccess.com/cdn-cgi/access/login/example')),'ACCESS_PROTECTED');
+  assert.throws(()=>healthGate(parsed('Sign in',302,'text/html','https://other.test/login')),/OWNER_ACCESS/);
   assert.throws(()=>healthGate(parsed('Sign in',200,'text/html')),/WORKER_HEALTH_NOT_JSON/);
   console.log('KC_BRAND64_RELEASE_SELF_TEST_PASS');
   process.exit(0);
@@ -305,7 +312,7 @@ async function anonymousEdge(){
   for(const [p,tag] of [[route,'OWNER_PAGE'],['/api/owner/md/product-research','OWNER_API']]){
     ownerGate(read(p,tag));
   }
-  healthGate(read('/__kc/health','HEALTH'));
+  return healthGate(read('/__kc/health','HEALTH'));
 }
 async function run(){
   const prep=prepareRunner();
@@ -358,7 +365,8 @@ async function run(){
   const initial=await sections();
   same(bindings(initial[0].bindings),preserve,'LIVE_BINDINGS_CHANGED');
   phase='ANONYMOUS_BASELINE';
-  await anonymousEdge();
+  const healthAccess=await anonymousEdge();
+  console.log('KC_BRAND64_HEALTH_ACCESS '+healthAccess);
   const protect=async vacancy=>{
     const x=await active();
     assert.equal(x.id,vacancy.id,'CONCURRENT_DEPLOYMENT_CHANGED');
@@ -421,7 +429,10 @@ async function run(){
       const d=await active();assert.equal(d.id,deployment,'DEPLOYMENT_RACE');verifyTraffic(d,releaseId);
       same(clean(await sections()),clean(initial),'DEPLOYED_WORKER_SETTINGS_CHANGED');
       for(let i=0;;i++){
-        try{await anonymousEdge();break;}catch(e){if(i===3)throw e;await delay(3000);}
+        try{
+          assert.equal(await anonymousEdge(),healthAccess,'HEALTH_ACCESS_POLICY_CHANGED');
+          break;
+        }catch(e){if(i===3)throw e;await delay(3000);}
       }
     }catch(e){
       const d=await active();
@@ -438,7 +449,7 @@ async function run(){
   }
   const now=await active();assert.equal(now.id,deployment,'ACTIVE_RELEASE_CHANGED');verifyTraffic(now,releaseId);
   assert.equal((await api('/versions/'+releaseId)).annotations?.['workers/commit_sha'],main,'ACTIVE_SOURCE_CHANGED');
-  await anonymousEdge();
+  assert.equal(await anonymousEdge(),healthAccess,'HEALTH_ACCESS_POLICY_CHANGED');
   console.log('KC_BRAND64_OWNER_WORKER_VERIFIED '+JSON.stringify({main,version:releaseId,deployment}));
   phase='SAVED_DATA_PUBLICATION';
   const permanent=path.join(runtimePath,'brand64_macos.py');
