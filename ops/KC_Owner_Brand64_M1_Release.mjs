@@ -42,18 +42,35 @@ function bindings(rows){
     return {name,type,text};
   }).sort((a,b)=>a.name.localeCompare(b.name));
 }
+function traffic(d){
+  assert.ok(uuid.test(d?.id)&&Array.isArray(d.versions)&&d.versions.length>0&&
+    new Set(d.versions.map(v=>v?.version_id)).size===d.versions.length&&
+    d.versions.every(v=>uuid.test(v?.version_id)&&(v.percentage===0||v.percentage===100))&&
+    d.versions.filter(v=>v.percentage===100).length===1,'TRAFFIC_NOT_CONFIRMED');
+  return d.versions.map(({version_id,percentage})=>({version_id,percentage}))
+    .sort((a,b)=>a.version_id.localeCompare(b.version_id));
+}
 function verifyTraffic(d,id){
-  assert.ok(uuid.test(d?.id)&&d.versions?.length===1&&d.versions[0].version_id===id&&
-    d.versions[0].percentage===100,'TRAFFIC_NOT_CONFIRMED');
+  const live=traffic(d).find(v=>v.percentage===100).version_id;
+  if(id!==undefined)assert.equal(live,id,'TRAFFIC_NOT_CONFIRMED');
+  return live;
 }
 if(process.argv[2]==='--self-test'){
   const id='f7e327d7-0409-443f-bcdf-929c2b4c4ff1';
+  const zero='0b36a564-297a-4904-8730-3a5e45f7a766';
   const rows=['A','B','C'].map(name=>({name,type:'d1',database_id:'f7e327d7-0409-443f-bcdf-929c2b4c4ff1'}))
     .concat([{name:'R',type:'r2_bucket',bucket_name:'mock'},{name:'F',type:'plain_text',text:'true'}]);
   assert.equal(bindings(rows).length,5);
   assert.throws(()=>bindings([...rows,{name:'K',type:'secret_text'}]),/UNREVIEWED/);
-  verifyTraffic({id,versions:[{version_id:id,percentage:100}]},id);
+  const liveEntry={version_id:id,percentage:100}, zeroEntry={version_id:zero,percentage:0};
+  verifyTraffic({id,versions:[liveEntry]},id);
+  assert.equal(verifyTraffic({id,versions:[zeroEntry,liveEntry]}),id);
+  assert.equal(verifyTraffic({id,versions:[liveEntry,zeroEntry]},id),id);
+  same(traffic({id,versions:[zeroEntry,liveEntry]}),traffic({id,versions:[liveEntry,zeroEntry]}),'TRAFFIC_ORDER');
+  assert.throws(()=>verifyTraffic({id,versions:[zeroEntry,liveEntry]},zero),/TRAFFIC/);
   assert.throws(()=>verifyTraffic({id,versions:[{version_id:id,percentage:0}]},id),/TRAFFIC/);
+  assert.throws(()=>verifyTraffic({id,versions:[liveEntry,{...zeroEntry,percentage:100}]}),/TRAFFIC/);
+  assert.throws(()=>verifyTraffic({id,versions:[{...liveEntry,percentage:95},{...zeroEntry,percentage:5}]}),/TRAFFIC/);
   console.log('KC_BRAND64_RELEASE_SELF_TEST_PASS');
   process.exit(0);
 }
@@ -61,7 +78,16 @@ if(process.argv[2]==='--self-test'){
 assert.equal(process.argv[2],'--deploy-and-resume','Specify --deploy-and-resume for the approved Owner release');
 assert.equal(process.platform,'darwin','M1 Pro macOS is required');
 process.umask(0o077);
-const dir=fs.mkdtempSync(path.join(os.tmpdir(),'kc-989-owner-'));
+const tail=process.argv.slice(3);
+const resume=tail.length===2&&tail[0]==='--resume-release'?tail[1]:null;
+assert.ok(tail.length===0||(resume!==null&&/^kc-989-owner-[A-Za-z0-9]{6}$/.test(resume)),
+  'RELEASE_RESUME_DIRECTORY_INVALID');
+const dir=resume?path.join(os.tmpdir(),resume):fs.mkdtempSync(path.join(os.tmpdir(),'kc-989-owner-'));
+if(resume){
+  assert.ok(fs.lstatSync(dir).isDirectory()&&!fs.lstatSync(dir).isSymbolicLink(),'RELEASE_RESUME_DIRECTORY_INVALID');
+  assert.ok(['upload-intent.json','deploy-intent.json'].every(x=>!fs.existsSync(path.join(dir,x))),
+    'PRIOR_MUTATION_REQUIRES_LIVE_STATUS_CHECK');
+}
 const source=path.join(dir,'source');
 const runtimePath=path.join(os.homedir(),'Developer/KnitCompassBrand64Runtime');
 const runPath=path.join(runtimePath,'runs',runId);
@@ -111,7 +137,7 @@ function prepareRunner(){
   const temp=path.join(dir,'brand64_macos.py');
   fs.writeFileSync(temp,contents,{mode:0o700});
   const current=getReceipt();
-  if(current.status!=='REMOTE_FEED_READBACK_PASS'){
+  if(!['PREPARED_READBACK_PASS_NO_PRODUCTION_WRITE','REMOTE_FEED_READBACK_PASS'].includes(current.status)){
     cmd('/usr/bin/python3',['-B',temp,'--prepare-resume',runId],
       {tag:'STAGED_COLLECTION_CONTINUATION_FAILED',visible:true,ms:180000});
   }
@@ -152,6 +178,19 @@ async function fixture(artifacts){
   console.log('KC_BRAND64_STAGED_PRODUCT_RESEARCH_PASS');
 }
 function stage(p,main){
+  if(resume){
+    assert.equal(git(['rev-parse','HEAD']),main,'RESUME_MAIN_MOVED');
+    assert.equal(git(['diff','--name-only']),'','RESUME_WORKTREE_CHANGED');
+    if(!p.merged){
+      for(const [file,base] of allowedFiles){
+        assert.equal(git(['rev-parse',main+':'+file]),base,'OVERLAPPING_MAIN_CHANGE');
+        assert.equal(git(['hash-object',file]),git(['rev-parse',ownerHead+':'+file]),'RESUME_FILE_CHANGED');
+        assert.equal(git(['rev-parse',':'+file]),git(['rev-parse',ownerHead+':'+file]),'RESUME_INDEX_CHANGED');
+      }
+      same(git(['diff','--cached','--name-only']).split('\n').sort(),[...allowedFiles.keys()].sort(),'RELEASE_SCOPE_CHANGED');
+    }else assert.equal(git(['diff','--cached','--name-only']),'','RESUME_INDEX_CHANGED');
+    return git(['write-tree']);
+  }
   fs.mkdirSync(source);
   git(['init','-q']);
   git(['fetch','--depth=1','--no-tags','https://github.com/'+app+'.git','refs/heads/main']);
@@ -175,9 +214,11 @@ function stage(p,main){
 function deps(){
   const pkg=JSON.parse(fs.readFileSync(path.join(source,'package.json'),'utf8'));
   assert.equal(pkg.packageManager,'pnpm@11.19.0','PACKAGE_MANAGER_CHANGED');
-  cmd('npm',['exec','--yes','--package='+pkg.packageManager,'--','pnpm','install','--frozen-lockfile'],
-    {cwd:source,tag:'LOCKED_DEPENDENCIES_INSTALL_FAILED',visible:true,ms:360000});
-  return path.join(source,'node_modules/.bin/wrangler');
+  const program=path.join(source,'node_modules/.bin/wrangler');
+  if(!resume||!fs.existsSync(program))
+    cmd('npm',['exec','--yes','--package='+pkg.packageManager,'--','pnpm','install','--frozen-lockfile'],
+      {cwd:source,tag:'LOCKED_DEPENDENCIES_INSTALL_FAILED',visible:true,ms:360000});
+  return program;
 }
 function token(wrangler){
   if(process.env.CLOUDFLARE_API_TOKEN!==undefined){
@@ -250,11 +291,14 @@ async function run(){
   const api=releaseCloud(wrangler);
   const active=async()=>{const v=(await api('/deployments')).deployments?.[0];assert.ok(uuid.test(v?.id),'ACTIVE_DEPLOYMENT_UNKNOWN');return v;};
   const before=await active();
-  const old=before.versions?.[0]?.version_id;
-  assert.ok(uuid.test(old),'ACTIVE_VERSION_UNKNOWN');verifyTraffic(before,old);
+  console.log('KC_BRAND64_ACTIVE_TRAFFIC '+JSON.stringify({deployment:before.id,
+    percentages:Array.isArray(before.versions)?before.versions.map(v=>v?.percentage??null):null}));
+  const old=verifyTraffic(before);
   const deployed=await api('/versions/'+old);
   const oldSource=deployed.annotations?.['workers/commit_sha'];
   const ancestor=p.merged?apiGh('repos/'+app+'/git/commits/'+main).parents?.[0]?.sha:main;
+  console.log('KC_BRAND64_ACTIVE_BASELINE '+JSON.stringify({deployment:before.id,version:old,source:oldSource,main,
+    traffic:traffic(before).map(v=>v.percentage)}));
   assert.ok(commit.test(oldSource??'')&&[ancestor,main].includes(oldSource),'UNRELATED_MAIN_CHANGE_NOT_LIVE');
   const runtime=deployed.resources.script_runtime;
   assert.ok(runtime?.compatibility_date&&Array.isArray(runtime.compatibility_flags),'WORKER_RUNTIME_INVALID');
@@ -269,7 +313,7 @@ async function run(){
   const protect=async vacancy=>{
     const x=await active();
     assert.equal(x.id,vacancy.id,'CONCURRENT_DEPLOYMENT_CHANGED');
-    same(x.versions,vacancy.versions,'CONCURRENT_TRAFFIC_CHANGED');
+    same(traffic(x),traffic(vacancy),'CONCURRENT_TRAFFIC_CHANGED');
     same(clean(await sections()),clean(initial),'WORKER_SETTINGS_CHANGED');
   };
   const moduleDigest=async id=>{
@@ -330,7 +374,7 @@ async function run(){
       const d=await active();
       if(d.id===deployment){
         const undo=(await api('/deployments',{strategy:'percentage',
-          versions:[{version_id:old,percentage:100}]})).id;
+          versions:traffic(before)})).id;
         assert.ok(uuid.test(undo),'ROLLBACK_NOT_CONFIRMED');
         const rolled=await active();
         assert.equal(rolled.id,undo,'ROLLBACK_DEPLOYMENT_CHANGED');verifyTraffic(rolled,old);
