@@ -1,29 +1,31 @@
 # 新商品速報・巡回確認
-観測日：2026-12-03
+観測日：2026-12-04
 
 登録範囲の確認完了：0/65ブランド。
-本日観測した商品：1668件。MD用の蓄積として保持します。
+本日観測した商品：1716件。MD用の蓄積として保持します。
 初回発見と発売日は区別します。未確認・未取得を「新商品なし」と判定しません。
 
 ## 本日初めて見つけた商品（発売日未確認）
 
 |ブランド|商品|掲載価格|取得元|
 |---|---|---|---|
-|VIS|シャツレイヤード風メタルボタンカーディガン|¥6,919|[公式商品](https://www.junonline.jp/vis/product/tops/cardigan/BVM46400)|
-|VIS|フロントフリル配色ポロニット|¥5,929|[公式商品](https://www.junonline.jp/vis/product/tops/knit-sweater/BVM46370)|
-|VIS|もちもちクロスウエストニットプルオーバー|¥5,929|[公式商品](https://www.junonline.jp/vis/product/tops/knit-sweater/BVM46550)|
-|GLOBAL WORK|洗えるアソートロゴニットプルオーバー/1084561|¥4,990|[公式商品](https://www.dot-st.com/globalwork/disp/item/1084561/)|
-|studio CLIP|5ゲージウールMIXロゴジャガードニット|¥4,990|[公式商品](https://www.dot-st.com/studioclip/disp/item/1103609/)|
-|studio CLIP|【Kin.】5ゲージBIGアーガイルニット|¥6,490|[公式商品](https://www.dot-st.com/studioclip/disp/item/1103672/)|
-|niko and ...|【にこあんどのおにゃ～がつ】コラボアソートニットプルオーバー|¥7,000|[公式商品](https://www.dot-st.com/nikoand/disp/item/1103709/)|
-|earth music&ecology|earth music&ecology ベロアリボンケーブルニットカーディガン|未確認|[公式商品](https://stripe-club.com/brand/earth1999/item/1001M26H0190)|
-|DoCLASSE|リネン混ニット・タック編みカーディガン|¥ 3,990 / ￥4,389|[公式商品](https://www.doclasse.com/item/detail/1_1_30554/200)|
-|A part by|テープヤーンニットベスト/WEB先行予約|¥8,800|[公式商品](https://www.dot-st.com/apartbylowrys/disp/item/1110857/)|
-|A part by|ナポレオンニットカーディガン/WEB先行予約|¥12,650|[公式商品](https://www.dot-st.com/apartbylowrys/disp/item/1120372/)|
-|ADAM ET ROPÉ|【BATONER（バトナー）】PURE MOHAIR CREW NECK|¥41,800|[公式商品](https://www.junonline.jp/adam-et-rope-femme/product/tops/knit-sweater/EUM76210)|
-|ADAM ET ROPÉ|【BATONER（バトナー）】PURE MOHAIR POLO|¥44,000|[公式商品](https://www.junonline.jp/adam-et-rope-femme/product/tops/knit-sweater/EUM76220)|
-|DISCOAT|【Coca-Cola】別注ジャガードロゴニット|¥7,920|[公式商品](https://www.palcloset.jp/display/item/DCE2062505A0003/)|
-|DISCOAT|スパンコールヘムフリルペプラムカーディガン|¥7,700|[公式商品](https://www.palcloset.jp/display/item/DCZ1062505A0011/)|
+|ROPÉ PICNIC|【ハローキティ×ROPE' PICNIC】シャギーニットカーディガン|¥6,490|[公式商品](https://www.junonline.jp/rope-picnic/product/tops/cardigan/GDK17010)|
+|ROPÉ PICNIC|【ハローキティ×ROPE' PICNIC】ジャガードニットプルオーバー|¥6,490|[公式商品](https://www.junonline.jp/rope-picnic/product/tops/knit-sweater/GDM17000)|
+|GLOBAL WORK|キレイつづくリブクルーカーディガン/1106224|¥3,990|[公式商品](https://www.dot-st.com/globalwork/disp/item/1106224/)|
+|niko and ...|アニマルモチーフニットプルオーバー|¥6,600|[公式商品](https://www.dot-st.com/nikoand/disp/item/1098080/)|
+|niko and ...|リバーシブルフラワーニットプルオーバー|¥6,000|[公式商品](https://www.dot-st.com/nikoand/disp/item/1103842/)|
+|niko and ...|アソートジャガードニットプルオーバー|¥6,600|[公式商品](https://www.dot-st.com/nikoand/disp/item/1106648/)|
+|LEPSIM|フード付きヘンリーニット|¥6,990|[公式商品](https://www.dot-st.com/lepsim/disp/item/1108079/)|
+|HARE|【WEB先行予約】メランジフリルニットプルオーバー|¥9,900|[公式商品](https://www.dot-st.com/hare/disp/item/1117143/)|
+|Heather|【 Disney 】ジャガードニット|¥8,800|[公式商品](https://www.dot-st.com/heather/disp/item/1099971/)|
+|mysty woman|【先行予約】袖ボタンタートルニット|¥6,050|[公式商品](https://www.dot-st.com/mystywoman/disp/item/1134412/)|
+|Andemiu|【先行予約】2WAYボタンニットプルオーバー|¥8,800|[公式商品](https://www.dot-st.com/andemiu/disp/item/1128057/)|
+|AMERICAN HOLIC|AMERICAN HOLIC シャギーロゴニット|¥ 4,490|[公式商品](https://stripe-club.com/brand/american-holic/item/100HA26H0137)|
+|ADAM ET ROPÉ|パターンニットトリムカーディガン|¥22,000|[公式商品](https://www.junonline.jp/adam-et-rope-femme/product/tops/cardigan/GAK26250)|
+|ADAM ET ROPÉ|【WEB限定】パフフリルカーディガン|¥13,640|[公式商品](https://www.junonline.jp/adam-et-rope-femme/product/tops/cardigan/GAK56720)|
+|SHENERY|スウェットライクニットプルオーバー|¥13,200|[公式商品](https://www.palcloset.jp/display/item/SNZ1062605A0001/)|
+|La boutique BonBon|ラメペプラム前後2WAYカーディガン|¥17,820|[公式商品](https://www.palcloset.jp/display/item/LBZ1071205A0010/)|
+|DISCOAT|【WEB限定】ベロアリボンカーディガン|¥7,920|[公式商品](https://www.palcloset.jp/display/item/DCZ1062405A0053/)|
 
 ## ブランド・婦人対象の判定待ちリンク
 
@@ -35,13 +37,13 @@
 |UNIQLO|未完了|0|0|
 |GU|未完了|0|0|
 |MUJI|未完了|0|0|
-|ROPÉ PICNIC|未完了|51|0|
+|ROPÉ PICNIC|未完了|53|0|
 |VIS|未完了|117|0|
 |GLOBAL WORK|未完了|37|0|
-|LOWRYS FARM|未完了|59|0|
-|studio CLIP|未完了|58|0|
-|niko and ...|未完了|29|0|
-|earth music&ecology|未完了|5|0|
+|LOWRYS FARM|未完了|57|0|
+|studio CLIP|未完了|60|0|
+|niko and ...|未完了|31|0|
+|earth music&ecology|未完了|2|0|
 |Green Parks|未完了|0|0|
 |OPAQUE.CLIP|未完了|0|2|
 |index|未完了|0|2|
@@ -51,23 +53,23 @@
 |coen|未完了|0|0|
 |DoCLASSE|未完了|218|0|
 |any SiS|未完了|0|0|
-|LEPSIM|未完了|47|0|
-|LAKOLE|未完了|41|0|
+|LEPSIM|未完了|62|0|
+|LAKOLE|未完了|40|0|
 |JEANASIS|未完了|34|0|
 |BAYFLOW|未完了|51|0|
-|HARE|未完了|56|0|
-|Heather|未完了|53|0|
-|PAGEBOY|未完了|38|0|
-|A part by|未完了|47|0|
-|Elura|未完了|32|0|
-|mysty woman|未完了|16|0|
-|Andemiu|未完了|30|0|
-|AMERICAN HOLIC|未完了|68|11|
+|HARE|未完了|55|0|
+|Heather|未完了|54|0|
+|PAGEBOY|未完了|39|0|
+|A part by|未完了|46|0|
+|Elura|未完了|31|0|
+|mysty woman|未完了|32|0|
+|Andemiu|未完了|31|0|
+|AMERICAN HOLIC|未完了|73|12|
 |YECCA VECCA|未完了|2|0|
-|23区|未完了|27|12|
+|23区|未完了|29|11|
 |ICB|未完了|0|0|
 |自由区|未完了|0|0|
-|組曲|未完了|35|9|
+|組曲|未完了|43|8|
 |UNFILO|未完了|0|0|
 |INDIVI|未完了|0|0|
 |UNTITLED|未完了|0|2|
@@ -78,22 +80,22 @@
 |green label relaxing|未完了|0|0|
 |Spick & Span|未完了|0|0|
 |IÉNA|未完了|0|0|
-|Te chichi|未完了|56|0|
+|Te chichi|未完了|61|0|
 |ANY|未完了|0|0|
 |MUJI Labo|未完了|0|0|
 |Mila Owen|未完了|0|0|
 |ROPÉ|未完了|63|0|
-|ADAM ET ROPÉ|未完了|111|1|
+|ADAM ET ROPÉ|未完了|106|1|
 |GALLARDAGALANTE|未完了|25|0|
-|Whim Gazette|未完了|26|0|
-|LOUNGEDRESS|未完了|25|0|
-|RIVE DROITE|未完了|32|0|
+|Whim Gazette|未完了|27|0|
+|LOUNGEDRESS|未完了|24|0|
+|RIVE DROITE|未完了|31|0|
 |DOUDOU|未完了|28|0|
-|SHENERY|未完了|16|0|
+|SHENERY|未完了|17|0|
 |un dix cors|未完了|11|0|
-|La boutique BonBon|未完了|40|0|
+|La boutique BonBon|未完了|41|0|
 |natural couture|未完了|26|0|
-|DISCOAT|未完了|21|0|
+|DISCOAT|未完了|22|0|
 |ZARA|未完了|0|0|
 |SNIDEL|未完了|0|0|
 |JOURNAL STANDARD relume|未完了|0|0|
@@ -187,8 +189,7 @@
 - NO_SUPPORTED_PRODUCT_CARDS_OR_DYNAMIC_PAGE：https://crosset.onward.co.jp/shop/anysis
 
 ### LEPSIM
-入口の取得・解析未完了／取得または解析失敗／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
-- HTTPError: HTTP Error 500: 500：https://www.dot-st.com/lepsim/disp/itemlist/?dispNo=001001&q=%E3%83%8B%E3%83%83%E3%83%88&sort=01
+新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
 
 ### LAKOLE
 新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
@@ -215,43 +216,42 @@
 新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
 
 ### mysty woman
-入口の取得・解析未完了／取得または解析失敗／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
-- HTTPError: HTTP Error 500: 500：https://www.dot-st.com/mystywoman/disp/itemlist/?dispNo=001001&q=%E3%83%8B%E3%83%83%E3%83%88&sort=01
+新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
 
 ### Andemiu
 新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
 
 ### AMERICAN HOLIC
 未取得ページあり／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
-- https://stripe-club.com/brand/american-holic/search?so=NEW&page=31
-- https://stripe-club.com/brand/american-holic/search?so=NEW&page=15
-- https://stripe-club.com/brand/american-holic/search?so=NEW&page=18
-- https://stripe-club.com/brand/american-holic/search?so=NEW&page=26
-- https://stripe-club.com/brand/american-holic/search?so=NEW&page=23
-- https://stripe-club.com/brand/american-holic/search?so=NEW&page=12
-- https://stripe-club.com/brand/american-holic/search?so=NEW&page=3
-- https://stripe-club.com/brand/american-holic/search?so=NEW&page=9
 - https://stripe-club.com/brand/american-holic/search?so=NEW&page=36
 - https://stripe-club.com/brand/american-holic/search?so=NEW&page=6
 - https://stripe-club.com/brand/american-holic/search?so=NEW&page=21
+- https://stripe-club.com/brand/american-holic/search?so=NEW&page=2
+- https://stripe-club.com/brand/american-holic/search?so=NEW&page=32
+- https://stripe-club.com/brand/american-holic/search?so=NEW&page=16
+- https://stripe-club.com/brand/american-holic/search?so=NEW&page=19
+- https://stripe-club.com/brand/american-holic/search?so=NEW&page=27
+- https://stripe-club.com/brand/american-holic/search?so=NEW&page=24
+- https://stripe-club.com/brand/american-holic/search?so=NEW&page=13
+- https://stripe-club.com/brand/american-holic/search?so=NEW&page=4
+- https://stripe-club.com/brand/american-holic/search?so=NEW&page=10
 
 ### YECCA VECCA
 新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
 
 ### 23区
 未取得ページあり／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
-- https://crosset.onward.co.jp/items?cp=20&pp=10&gc=2&bc=002&du=2&scc=1004
-- https://crosset.onward.co.jp/items?cp=10&pp=10&gc=2&bc=002&du=2&scc=1004
-- https://crosset.onward.co.jp/items?cp=13&pp=10&gc=2&bc=002&du=2&scc=1004
-- https://crosset.onward.co.jp/items?cp=27&pp=10&gc=2&bc=002&du=2&scc=1004
-- https://crosset.onward.co.jp/items?cp=2&pp=10&gc=2&bc=002&du=2&scc=1004
-- https://crosset.onward.co.jp/items?cp=2&pp=10&gc=2&bc=002&du=2&scc=1005
-- https://crosset.onward.co.jp/items?cp=18&pp=10&gc=2&bc=002&du=2&scc=1004
-- https://crosset.onward.co.jp/items?cp=15&pp=10&gc=2&bc=002&du=2&scc=1004
 - https://crosset.onward.co.jp/items?cp=5&pp=10&gc=2&bc=002&du=2&scc=1004
 - https://crosset.onward.co.jp/items?cp=5&pp=10&gc=2&bc=002&du=2&scc=1005
 - https://crosset.onward.co.jp/items?cp=25&pp=10&gc=2&bc=002&du=2&scc=1004
 - https://crosset.onward.co.jp/items?cp=8&pp=10&gc=2&bc=002&du=2&scc=1004
+- https://crosset.onward.co.jp/items?cp=21&pp=10&gc=2&bc=002&du=2&scc=1004
+- https://crosset.onward.co.jp/items?cp=11&pp=10&gc=2&bc=002&du=2&scc=1004
+- https://crosset.onward.co.jp/items?cp=14&pp=10&gc=2&bc=002&du=2&scc=1004
+- https://crosset.onward.co.jp/items?cp=3&pp=10&gc=2&bc=002&du=2&scc=1004
+- https://crosset.onward.co.jp/items?cp=3&pp=10&gc=2&bc=002&du=2&scc=1005
+- https://crosset.onward.co.jp/items?cp=19&pp=10&gc=2&bc=002&du=2&scc=1004
+- https://crosset.onward.co.jp/items?cp=16&pp=10&gc=2&bc=002&du=2&scc=1004
 
 ### ICB
 入口の取得・解析未完了／取得または解析失敗／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
@@ -263,15 +263,14 @@
 
 ### 組曲
 未取得ページあり／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
-- https://crosset.onward.co.jp/items?cp=2&pp=10&gc=2&bc=003&du=2&scc=1004
-- https://crosset.onward.co.jp/items?cp=3&pp=10&gc=2&bc=003&du=2&scc=1005
-- https://crosset.onward.co.jp/items?cp=13&pp=10&gc=2&bc=003&du=2&scc=1004
-- https://crosset.onward.co.jp/items?cp=11&pp=10&gc=2&bc=003&du=2&scc=1004
-- https://crosset.onward.co.jp/items?cp=9&pp=10&gc=2&bc=003&du=2&scc=1004
-- https://crosset.onward.co.jp/items?cp=7&pp=10&gc=2&bc=003&du=2&scc=1004
-- https://crosset.onward.co.jp/items?cp=8&pp=10&gc=2&bc=003&du=2&scc=1005
-- https://crosset.onward.co.jp/items?cp=5&pp=10&gc=2&bc=003&du=2&scc=1004
 - https://crosset.onward.co.jp/items?cp=6&pp=10&gc=2&bc=003&du=2&scc=1005
+- https://crosset.onward.co.jp/items?cp=2&pp=10&gc=2&bc=003&du=2&scc=1005
+- https://crosset.onward.co.jp/items?cp=3&pp=10&gc=2&bc=003&du=2&scc=1004
+- https://crosset.onward.co.jp/items?cp=4&pp=10&gc=2&bc=003&du=2&scc=1005
+- https://crosset.onward.co.jp/items?cp=12&pp=10&gc=2&bc=003&du=2&scc=1004
+- https://crosset.onward.co.jp/items?cp=10&pp=10&gc=2&bc=003&du=2&scc=1004
+- https://crosset.onward.co.jp/items?cp=8&pp=10&gc=2&bc=003&du=2&scc=1004
+- https://crosset.onward.co.jp/items?cp=6&pp=10&gc=2&bc=003&du=2&scc=1004
 
 ### UNFILO
 入口の取得・解析未完了／取得または解析失敗／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
@@ -341,7 +340,7 @@
 
 ### ADAM ET ROPÉ
 未取得ページあり／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
-- https://www.junonline.jp/adam-et-rope-femme/product/tops/knit-sweater/?page=3
+- https://www.junonline.jp/adam-et-rope-femme/product/tops/cardigan/?page=4
 
 ### GALLARDAGALANTE
 新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
@@ -387,5 +386,5 @@
 - HTTPError: HTTP Error 403: Forbidden (Akamai)：https://baycrews.jp/item/list?q_mccate=231&q_mtype=1&q_mshop=0498
 - HTTPError: HTTP Error 403: Forbidden (Akamai)：https://baycrews.jp/item/list?q_mccate=223&q_mtype=1&q_mshop=0498
 
-深掘り待ち：729件。速報は詳細調査の完了を待たず保存します。
+深掘り待ち：741件。速報は詳細調査の完了を待たず保存します。
 詳細・混率・発売日等の不明点は未確認。正式マスター・顧客公開は確認後。
