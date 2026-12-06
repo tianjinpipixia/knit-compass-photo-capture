@@ -2,14 +2,14 @@
 観測日：2026-12-07
 
 登録範囲の確認完了：0/65ブランド。
-本日観測した商品：1727件。MD用の蓄積として保持します。
+本日観測した商品：1744件。MD用の蓄積として保持します。
 初回発見と発売日は区別します。未確認・未取得を「新商品なし」と判定しません。
 
 ## 本日初めて見つけた商品（発売日未確認）
 
 |ブランド|商品|掲載価格|取得元|
 |---|---|---|---|
-本日の初回発見記録はありません。巡回未完了の場合、新商品がないことを意味しません。
+|DISCOAT|【リピーター続出/26色展開】モチモチリブパイピングハイネック《WEB限定》|¥3,300|[公式商品](https://www.palcloset.jp/display/item/DCZ1042205A0021/)|
 
 ## ブランド・婦人対象の判定待ちリンク
 
@@ -21,29 +21,29 @@
 |UNIQLO|未完了|0|0|
 |GU|未完了|0|0|
 |MUJI|未完了|0|0|
-|ROPÉ PICNIC|未完了|56|0|
-|VIS|未完了|120|0|
-|GLOBAL WORK|未完了|38|0|
+|ROPÉ PICNIC|未完了|56|2|
+|VIS|未完了|120|2|
+|GLOBAL WORK|未完了|38|1|
 |LOWRYS FARM|未完了|58|0|
-|studio CLIP|未完了|61|0|
-|niko and ...|未完了|31|0|
+|studio CLIP|未完了|62|0|
+|niko and ...|未完了|32|0|
 |earth music&ecology|未完了|3|0|
 |Green Parks|未完了|0|0|
 |OPAQUE.CLIP|未完了|0|2|
 |index|未完了|0|2|
 |SHOO・LA・RUE|未完了|0|2|
-|grove|未完了|0|2|
+|grove|未完了|0|1|
 |ikka|未完了|20|0|
 |coen|未完了|0|0|
 |DoCLASSE|未完了|215|0|
 |any SiS|未完了|0|0|
 |LEPSIM|未完了|65|0|
-|LAKOLE|未完了|40|0|
+|LAKOLE|未完了|41|0|
 |JEANASIS|未完了|34|0|
-|BAYFLOW|未完了|53|0|
+|BAYFLOW|未完了|54|0|
 |HARE|未完了|56|0|
 |Heather|未完了|55|0|
-|PAGEBOY|未完了|38|0|
+|PAGEBOY|未完了|39|0|
 |A part by|未完了|46|0|
 |Elura|未完了|31|0|
 |mysty woman|未完了|34|0|
@@ -53,10 +53,10 @@
 |23区|未完了|30|11|
 |ICB|未完了|0|0|
 |自由区|未完了|0|0|
-|組曲|未完了|41|6|
+|組曲|未完了|41|7|
 |UNFILO|未完了|0|0|
 |INDIVI|未完了|0|0|
-|UNTITLED|未完了|0|2|
+|UNTITLED|未完了|0|1|
 |NATURAL BEAUTY BASIC|未完了|17|0|
 |SENSE OF PLACE|未完了|0|0|
 |B.C STOCK|未完了|0|0|
@@ -68,8 +68,8 @@
 |ANY|未完了|0|0|
 |MUJI Labo|未完了|0|0|
 |Mila Owen|未完了|0|0|
-|ROPÉ|未完了|63|0|
-|ADAM ET ROPÉ|未完了|106|1|
+|ROPÉ|未完了|63|2|
+|ADAM ET ROPÉ|未完了|106|3|
 |GALLARDAGALANTE|未完了|25|0|
 |Whim Gazette|未完了|29|0|
 |LOUNGEDRESS|未完了|24|0|
@@ -79,7 +79,7 @@
 |un dix cors|未完了|11|0|
 |La boutique BonBon|未完了|40|0|
 |natural couture|未完了|25|0|
-|DISCOAT|未完了|15|0|
+|DISCOAT|未完了|27|0|
 |ZARA|未完了|0|0|
 |SNIDEL|未完了|0|0|
 |JOURNAL STANDARD relume|未完了|0|0|
@@ -96,16 +96,21 @@
 
 ### MUJI
 入口の取得・解析未完了／取得または解析失敗／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
-- timeout: The read operation timed out：https://www.muji.com/jp/ja/store/cmdty/section/T10031
+- TimeoutError: The read operation timed out：https://www.muji.com/jp/ja/store/cmdty/section/T10031
 
 ### ROPÉ PICNIC
-新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
+未取得ページあり／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
+- https://www.junonline.jp/rope-picnic/product/tops/knit-sweater/?page=2
+- https://www.junonline.jp/rope-picnic/product/tops/cardigan/?page=2
 
 ### VIS
-新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
+未取得ページあり／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
+- https://www.junonline.jp/vis/product/tops/knit-sweater/?page=2
+- https://www.junonline.jp/vis/product/tops/cardigan/?page=2
 
 ### GLOBAL WORK
-新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
+未取得ページあり／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
+- https://www.dot-st.com/globalwork/disp/itemlist/?dispNo=001001&q=%E3%82%AB%E3%83%BC%E3%83%87%E3%82%A3%E3%82%AC%E3%83%B3&sort=01
 
 ### LOWRYS FARM
 新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
@@ -125,38 +130,37 @@
 
 ### OPAQUE.CLIP
 入口の取得・解析未完了／取得または解析失敗／未取得ページあり／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
-- https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB01/
-- https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB02/
-- HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB01/
-- HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB02/
+- https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB01/?page=2
+- https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB02/?page=2
 - HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB01/?page=2
 - HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB02/?page=2
+- HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB01/
+- HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB02/
 
 ### index
 入口の取得・解析未完了／取得または解析失敗／未取得ページあり／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
-- https://store.world.co.jp/s/brand/index/category/WB/WB01/
-- https://store.world.co.jp/s/brand/index/category/WB/WB02/
-- HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/index/category/WB/WB01/
-- HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/index/category/WB/WB02/
+- https://store.world.co.jp/s/brand/index/category/WB/WB01/?page=2
+- https://store.world.co.jp/s/brand/index/category/WB/WB02/?page=2
 - HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/index/category/WB/WB01/?page=2
 - HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/index/category/WB/WB02/?page=2
+- HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/index/category/WB/WB01/
+- HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/index/category/WB/WB02/
 
 ### SHOO・LA・RUE
 入口の取得・解析未完了／取得または解析失敗／未取得ページあり／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
-- https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB01/
-- https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB02/
-- HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB01/
-- HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB02/
+- https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB01/?page=2
+- https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB02/?page=2
 - HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB01/?page=2
 - HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB02/?page=2
+- HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB01/
+- HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB02/
 
 ### grove
 入口の取得・解析未完了／取得または解析失敗／未取得ページあり／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
-- https://store.world.co.jp/s/brand/grove/category/WB/WB01/
-- https://store.world.co.jp/s/brand/grove/category/WB/WB06/
+- https://store.world.co.jp/s/brand/grove/category/WB/WB01/?page=2
+- HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/grove/category/WB/WB01/?page=2
 - HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/grove/category/WB/WB01/
 - HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/grove/category/WB/WB06/
-- HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/grove/category/WB/WB01/?page=2
 
 ### ikka
 新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
@@ -210,7 +214,6 @@
 - https://stripe-club.com/brand/american-holic/search?so=NEW&page=11
 - https://stripe-club.com/brand/american-holic/search?so=NEW&page=8
 - https://stripe-club.com/brand/american-holic/search?so=NEW&page=23
-- https://stripe-club.com/brand/american-holic/search?rd=02&so=PROF
 - https://stripe-club.com/brand/american-holic/search?so=NEW&page=34
 - https://stripe-club.com/brand/american-holic/search?so=NEW&page=18
 - https://stripe-club.com/brand/american-holic/search?so=NEW&page=21
@@ -219,6 +222,7 @@
 - https://stripe-club.com/brand/american-holic/search?so=NEW&page=26
 - https://stripe-club.com/brand/american-holic/search?so=NEW&page=15
 - https://stripe-club.com/brand/american-holic/search?so=NEW&page=6
+- https://stripe-club.com/brand/american-holic/search?so=NEW&page=2
 - NO_SUPPORTED_PRODUCT_CARDS_OR_DYNAMIC_PAGE：https://stripe-club.com/brand/american-holic/search?rd=02&so=PROF
 
 ### YECCA VECCA
@@ -244,7 +248,7 @@
 
 ### 自由区
 入口の取得・解析未完了／取得または解析失敗／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
-- NO_SUPPORTED_PRODUCT_CARDS_OR_DYNAMIC_PAGE：https://crosset.onward.co.jp/shop/jiyuku?du=2
+- TimeoutError: The read operation timed out：https://crosset.onward.co.jp/shop/jiyuku?du=2
 
 ### 組曲
 未取得ページあり／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
@@ -254,6 +258,7 @@
 - https://crosset.onward.co.jp/items?cp=6&pp=10&gc=2&bc=003&du=2&scc=1004
 - https://crosset.onward.co.jp/items?cp=11&pp=10&gc=2&bc=003&du=2&scc=1004
 - https://crosset.onward.co.jp/items?cp=9&pp=10&gc=2&bc=003&du=2&scc=1004
+- https://crosset.onward.co.jp/items?cp=2&pp=10&gc=2&bc=003&du=2&scc=1004
 
 ### UNFILO
 入口の取得・解析未完了／取得または解析失敗／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
@@ -266,11 +271,10 @@
 
 ### UNTITLED
 入口の取得・解析未完了／取得または解析失敗／未取得ページあり／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
-- https://store.world.co.jp/s/brand/untitled/category/WB/WB01/
-- https://store.world.co.jp/s/brand/untitled/category/WB/WB02/
+- https://store.world.co.jp/s/brand/untitled/category/WB/WB01/?page=2
+- HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/untitled/category/WB/WB01/?page=2
 - HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/untitled/category/WB/WB01/
 - HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/untitled/category/WB/WB02/
-- HTTPError: HTTP Error 403: Forbidden (Akamai)：https://store.world.co.jp/s/brand/untitled/category/WB/WB01/?page=2
 
 ### NATURAL BEAUTY BASIC
 新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
@@ -311,7 +315,7 @@
 
 ### MUJI Labo
 入口の取得・解析未完了／取得または解析失敗／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
-- timeout: The read operation timed out：https://www.muji.com/jp/ja/store/cmdty/section/T10013
+- TimeoutError: The read operation timed out：https://www.muji.com/jp/ja/store/cmdty/section/T10013
 
 ### Mila Owen
 入口の取得・解析未完了／取得または解析失敗／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
@@ -319,11 +323,15 @@
 - HTTPError: HTTP Error 403: Forbidden (Akamai)：https://usagi-online.com/brand/milaowen/category/AB/AB05/
 
 ### ROPÉ
-新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
+未取得ページあり／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
+- https://www.junonline.jp/rope/product/tops/knit-sweater/?page=2
+- https://www.junonline.jp/rope/product/tops/cardigan/?page=2
 
 ### ADAM ET ROPÉ
 未取得ページあり／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
 - https://www.junonline.jp/adam-et-rope-femme/product/tops/cardigan/?page=4
+- https://www.junonline.jp/adam-et-rope-femme/product/tops/knit-sweater/?page=2
+- https://www.junonline.jp/adam-et-rope-femme/product/tops/cardigan/?page=2
 
 ### GALLARDAGALANTE
 新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
@@ -369,5 +377,5 @@
 - HTTPError: HTTP Error 403: Forbidden (Akamai)：https://baycrews.jp/item/list?q_mccate=231&q_mtype=1&q_mshop=0498
 - HTTPError: HTTP Error 403: Forbidden (Akamai)：https://baycrews.jp/item/list?q_mccate=223&q_mtype=1&q_mshop=0498
 
-深掘り待ち：743件。速報は詳細調査の完了を待たず保存します。
+深掘り待ち：745件。速報は詳細調査の完了を待たず保存します。
 詳細・混率・発売日等の不明点は未確認。正式マスター・顧客公開は確認後。
