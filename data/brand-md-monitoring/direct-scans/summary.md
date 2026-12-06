@@ -1,19 +1,15 @@
 # 新商品速報・巡回確認
-観測日：2026-12-06
+観測日：2026-12-07
 
 登録範囲の確認完了：0/65ブランド。
-本日観測した商品：1707件。MD用の蓄積として保持します。
+本日観測した商品：1727件。MD用の蓄積として保持します。
 初回発見と発売日は区別します。未確認・未取得を「新商品なし」と判定しません。
 
 ## 本日初めて見つけた商品（発売日未確認）
 
 |ブランド|商品|掲載価格|取得元|
 |---|---|---|---|
-|DoCLASSE|UVニット・ミニマルクルーカーディガン|¥ 4,990 / ￥5,489|[公式商品](https://www.doclasse.com/item/detail/1_1_31529/200)|
-|LAKOLE|WEB先行予約＜RELAX WEAR＞裏起毛Vネックカーディガン|¥3,990|[公式商品](https://www.dot-st.com/lakole/disp/item/1127240/)|
-|AMERICAN HOLIC|AMERICAN HOLIC ブークレWフェイスVネックニットカーディガン|¥ 3,990 / ¥ 1,196|[公式商品](https://stripe-club.com/brand/american-holic/item/100HC24G0011)|
-|AMERICAN HOLIC|AMERICAN HOLIC フェザーゆるニットプルオーバー|¥ 2,990 / ¥ 896|[公式商品](https://stripe-club.com/brand/american-holic/item/100HC24H0005)|
-|AMERICAN HOLIC|AMERICAN HOLIC バイパチケーブルニットプルオーバー|¥ 2,990 / ¥ 896|[公式商品](https://stripe-club.com/brand/american-holic/item/100HC24H0008)|
+本日の初回発見記録はありません。巡回未完了の場合、新商品がないことを意味しません。
 
 ## ブランド・婦人対象の判定待ちリンク
 
@@ -27,11 +23,11 @@
 |MUJI|未完了|0|0|
 |ROPÉ PICNIC|未完了|56|0|
 |VIS|未完了|120|0|
-|GLOBAL WORK|未完了|35|0|
+|GLOBAL WORK|未完了|38|0|
 |LOWRYS FARM|未完了|58|0|
-|studio CLIP|未完了|60|0|
-|niko and ...|未完了|32|0|
-|earth music&ecology|未完了|2|0|
+|studio CLIP|未完了|61|0|
+|niko and ...|未完了|31|0|
+|earth music&ecology|未完了|3|0|
 |Green Parks|未完了|0|0|
 |OPAQUE.CLIP|未完了|0|2|
 |index|未完了|0|2|
@@ -39,25 +35,25 @@
 |grove|未完了|0|2|
 |ikka|未完了|20|0|
 |coen|未完了|0|0|
-|DoCLASSE|未完了|217|0|
+|DoCLASSE|未完了|215|0|
 |any SiS|未完了|0|0|
-|LEPSIM|未完了|62|0|
-|LAKOLE|未完了|42|0|
-|JEANASIS|未完了|35|0|
-|BAYFLOW|未完了|52|0|
-|HARE|未完了|55|0|
+|LEPSIM|未完了|65|0|
+|LAKOLE|未完了|40|0|
+|JEANASIS|未完了|34|0|
+|BAYFLOW|未完了|53|0|
+|HARE|未完了|56|0|
 |Heather|未完了|55|0|
-|PAGEBOY|未完了|40|0|
+|PAGEBOY|未完了|38|0|
 |A part by|未完了|46|0|
-|Elura|未完了|32|0|
+|Elura|未完了|31|0|
 |mysty woman|未完了|34|0|
-|Andemiu|未完了|30|0|
-|AMERICAN HOLIC|未完了|58|12|
+|Andemiu|未完了|32|0|
+|AMERICAN HOLIC|未完了|76|12|
 |YECCA VECCA|未完了|2|0|
-|23区|未完了|29|10|
+|23区|未完了|30|11|
 |ICB|未完了|0|0|
 |自由区|未完了|0|0|
-|組曲|未完了|39|7|
+|組曲|未完了|41|6|
 |UNFILO|未完了|0|0|
 |INDIVI|未完了|0|0|
 |UNTITLED|未完了|0|2|
@@ -73,7 +69,7 @@
 |MUJI Labo|未完了|0|0|
 |Mila Owen|未完了|0|0|
 |ROPÉ|未完了|63|0|
-|ADAM ET ROPÉ|未完了|113|1|
+|ADAM ET ROPÉ|未完了|106|1|
 |GALLARDAGALANTE|未完了|25|0|
 |Whim Gazette|未完了|29|0|
 |LOUNGEDRESS|未完了|24|0|
@@ -83,7 +79,7 @@
 |un dix cors|未完了|11|0|
 |La boutique BonBon|未完了|40|0|
 |natural couture|未完了|25|0|
-|DISCOAT|未完了|12|0|
+|DISCOAT|未完了|15|0|
 |ZARA|未完了|0|0|
 |SNIDEL|未完了|0|0|
 |JOURNAL STANDARD relume|未完了|0|0|
@@ -211,18 +207,18 @@
 
 ### AMERICAN HOLIC
 入口の取得・解析未完了／取得または解析失敗／未取得ページあり／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
-- https://stripe-club.com/brand/american-holic/search?so=NEW&page=33
-- https://stripe-club.com/brand/american-holic/search?so=NEW&page=17
-- https://stripe-club.com/brand/american-holic/search?so=NEW&page=20
-- https://stripe-club.com/brand/american-holic/search?so=NEW&page=28
-- https://stripe-club.com/brand/american-holic/search?so=NEW&page=2
-- https://stripe-club.com/brand/american-holic/search?rd=02&so=PROF
-- https://stripe-club.com/brand/american-holic/search?so=NEW&page=25
-- https://stripe-club.com/brand/american-holic/search?so=NEW&page=14
-- https://stripe-club.com/brand/american-holic/search?so=NEW&page=5
 - https://stripe-club.com/brand/american-holic/search?so=NEW&page=11
 - https://stripe-club.com/brand/american-holic/search?so=NEW&page=8
 - https://stripe-club.com/brand/american-holic/search?so=NEW&page=23
+- https://stripe-club.com/brand/american-holic/search?rd=02&so=PROF
+- https://stripe-club.com/brand/american-holic/search?so=NEW&page=34
+- https://stripe-club.com/brand/american-holic/search?so=NEW&page=18
+- https://stripe-club.com/brand/american-holic/search?so=NEW&page=21
+- https://stripe-club.com/brand/american-holic/search?so=NEW&page=29
+- https://stripe-club.com/brand/american-holic/search?so=NEW&page=3
+- https://stripe-club.com/brand/american-holic/search?so=NEW&page=26
+- https://stripe-club.com/brand/american-holic/search?so=NEW&page=15
+- https://stripe-club.com/brand/american-holic/search?so=NEW&page=6
 - NO_SUPPORTED_PRODUCT_CARDS_OR_DYNAMIC_PAGE：https://stripe-club.com/brand/american-holic/search?rd=02&so=PROF
 
 ### YECCA VECCA
@@ -230,16 +226,17 @@
 
 ### 23区
 未取得ページあり／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
-- https://crosset.onward.co.jp/items?cp=12&pp=10&gc=2&bc=002&du=2&scc=1004
-- https://crosset.onward.co.jp/items?cp=15&pp=10&gc=2&bc=002&du=2&scc=1004
-- https://crosset.onward.co.jp/items?cp=4&pp=10&gc=2&bc=002&du=2&scc=1004
-- https://crosset.onward.co.jp/items?cp=4&pp=10&gc=2&bc=002&du=2&scc=1005
-- https://crosset.onward.co.jp/items?cp=20&pp=10&gc=2&bc=002&du=2&scc=1004
-- https://crosset.onward.co.jp/items?cp=17&pp=10&gc=2&bc=002&du=2&scc=1004
-- https://crosset.onward.co.jp/items?cp=3&pp=10&gc=2&bc=002&du=2&scc=1004
-- https://crosset.onward.co.jp/items?cp=7&pp=10&gc=2&bc=002&du=2&scc=1004
 - https://crosset.onward.co.jp/items?cp=10&pp=10&gc=2&bc=002&du=2&scc=1004
 - https://crosset.onward.co.jp/items?cp=23&pp=10&gc=2&bc=002&du=2&scc=1004
+- https://crosset.onward.co.jp/items?cp=2&pp=10&gc=2&bc=002&du=2&scc=1004
+- https://crosset.onward.co.jp/items?cp=2&pp=10&gc=2&bc=002&du=2&scc=1005
+- https://crosset.onward.co.jp/items?cp=13&pp=10&gc=2&bc=002&du=2&scc=1004
+- https://crosset.onward.co.jp/items?cp=16&pp=10&gc=2&bc=002&du=2&scc=1004
+- https://crosset.onward.co.jp/items?cp=5&pp=10&gc=2&bc=002&du=2&scc=1004
+- https://crosset.onward.co.jp/items?cp=5&pp=10&gc=2&bc=002&du=2&scc=1005
+- https://crosset.onward.co.jp/items?cp=21&pp=10&gc=2&bc=002&du=2&scc=1004
+- https://crosset.onward.co.jp/items?cp=18&pp=10&gc=2&bc=002&du=2&scc=1004
+- https://crosset.onward.co.jp/items?cp=8&pp=10&gc=2&bc=002&du=2&scc=1004
 
 ### ICB
 入口の取得・解析未完了／取得または解析失敗／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
@@ -251,13 +248,12 @@
 
 ### 組曲
 未取得ページあり／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
-- https://crosset.onward.co.jp/items?cp=3&pp=10&gc=2&bc=003&du=2&scc=1004
-- https://crosset.onward.co.jp/items?cp=4&pp=10&gc=2&bc=003&du=2&scc=1005
-- https://crosset.onward.co.jp/items?cp=5&pp=10&gc=2&bc=003&du=2&scc=1004
-- https://crosset.onward.co.jp/items?cp=6&pp=10&gc=2&bc=003&du=2&scc=1005
-- https://crosset.onward.co.jp/items?cp=12&pp=10&gc=2&bc=003&du=2&scc=1004
-- https://crosset.onward.co.jp/items?cp=10&pp=10&gc=2&bc=003&du=2&scc=1004
-- https://crosset.onward.co.jp/items?cp=8&pp=10&gc=2&bc=003&du=2&scc=1004
+- https://crosset.onward.co.jp/items?cp=2&pp=10&gc=2&bc=003&du=2&scc=1005
+- https://crosset.onward.co.jp/items?cp=4&pp=10&gc=2&bc=003&du=2&scc=1004
+- https://crosset.onward.co.jp/items?cp=5&pp=10&gc=2&bc=003&du=2&scc=1005
+- https://crosset.onward.co.jp/items?cp=6&pp=10&gc=2&bc=003&du=2&scc=1004
+- https://crosset.onward.co.jp/items?cp=11&pp=10&gc=2&bc=003&du=2&scc=1004
+- https://crosset.onward.co.jp/items?cp=9&pp=10&gc=2&bc=003&du=2&scc=1004
 
 ### UNFILO
 入口の取得・解析未完了／取得または解析失敗／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
@@ -327,7 +323,7 @@
 
 ### ADAM ET ROPÉ
 未取得ページあり／新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
-- https://www.junonline.jp/adam-et-rope-femme/product/tops/knit-sweater/?page=3
+- https://www.junonline.jp/adam-et-rope-femme/product/tops/cardigan/?page=4
 
 ### GALLARDAGALANTE
 新着・予約・ニット・カーディガンとページ送りの範囲検証待ち
@@ -373,5 +369,5 @@
 - HTTPError: HTTP Error 403: Forbidden (Akamai)：https://baycrews.jp/item/list?q_mccate=231&q_mtype=1&q_mshop=0498
 - HTTPError: HTTP Error 403: Forbidden (Akamai)：https://baycrews.jp/item/list?q_mccate=223&q_mtype=1&q_mshop=0498
 
-深掘り待ち：749件。速報は詳細調査の完了を待たず保存します。
+深掘り待ち：743件。速報は詳細調査の完了を待たず保存します。
 詳細・混率・発売日等の不明点は未確認。正式マスター・顧客公開は確認後。
