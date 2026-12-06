@@ -337,6 +337,23 @@ class FamilyAdapters(unittest.TestCase):
         html='<a href="/display/item/GGZ123/?cl=0240"><p>GALLARDAGALANTE</p><div class="textOverflow"><p>ニット</p></div><p class="price">¥19,800</p></a>'
         items=scan.adapters.extract(scan.Document(html),'https://www.palcloset.jp/display/display/?sex=001',{'adapter':'pal','brand_name':'GALLARDAGALANTE'})
         self.assertEqual(len(items),1);self.assertEqual(items[0]['product_name'],'ニット')
+    def test_pal_watched_high_neck_uses_exact_womens_knit_listing(self):
+        sources = scan.json.loads((ROOT/'config/brand64-free-direct-sources.json').read_text())
+        meta = sources['brands']['BR-00074']
+        source = meta['entry_urls'][1] + '&g=1'
+        href = '/display/item/DCZ1042205A0021/?cl=0120&b=discoat&ss='
+        card_html = (f'<a href="{href}"><p class="brand">DISCOAT</p>'
+                     '<p class="title">モチモチリブパイピングハイネック</p>'
+                     '<p class="price">¥3,300</p></a>')
+        doc = scan.Document(card_html + card_html.replace('DCZ1042205A0021', 'DCZ1042205A0022'))
+        items = scan.adapters.extract(doc, source, meta)
+        self.assertEqual([item['product_code'] for item in items], ['DCZ1042205A0021'])
+        self.assertEqual(items[0]['source_url'], source)
+        for changed_filter in ('sex=002', 'c=1105', 'b=kastane'):
+            field = changed_filter.split('=')[0]
+            with self.subTest(filter=changed_filter):
+                changed = scan.re.sub(rf'{field}=[^&]+', changed_filter, source)
+                self.assertEqual(scan.adapters.extract(doc, changed, meta), [])
     def test_verification_page_is_an_access_limit_not_no_products(self):
         row=scan.scan_brand('BR-00004',META,lambda url:('<meta content="URL=?bm-verify=test">',{'url':url,'sha256':'test'}))
         self.assertEqual(row['scan_status'],'SOURCE_ACCESS_LIMITED');self.assertEqual(row['surface_items'],[])

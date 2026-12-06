@@ -157,6 +157,15 @@ def extract(doc,source,meta):
         adapter='urbanresearch'
     items={}
     if adapter=='fr':return fr_state(doc,source,meta)
+    watched_pal_knits = set()
+    if adapter == 'pal':
+        source_parts = urlsplit(source)
+        pal_filters = parse_qs(source_parts.query)
+        if (source_parts.scheme == 'https' and source_parts.hostname == 'www.palcloset.jp'
+                and source_parts.path == '/display/display/' and meta.get('slug')
+                and pal_filters.get('b') == [meta['slug']]
+                and pal_filters.get('c') == ['1104']):
+            watched_pal_knits = {canonical(url).rstrip('/') for url in meta.get('watch_product_urls', [])}
     for n in doc.root.walk():
         name=brand=amount=code='';url='';status=[]
         if adapter=='usagi':
@@ -171,10 +180,13 @@ def extract(doc,source,meta):
             if n.tag!='a' or '/display/item/' not in n.attrs.get('href',''):continue
             brand=text(cls(n,'brand')) or next((text(p) for p in n.walk() if p.tag=='p' and matches(text(p),meta)), '')
             name=text(cls(n,'title')) or text(cls(n,'textOverflow'))
-            if not matches(brand,meta) or not knit(name):continue
+            if not matches(brand,meta):continue
             # Gender code 001 is the official レディース filter.
-            if parse_qs(urlsplit(source).query).get('sex')!=['001']:continue
-            url=urljoin(source,n.attrs['href']);amount=price(text(cls(n,'price')));status=labels(cls(n,'ico_box'))
+            if pal_filters.get('sex')!=['001']:continue
+            url=urljoin(source,n.attrs['href'])
+            # The exact watched product can use the knit-only listing as category evidence.
+            if not knit(name) and canonical(url).rstrip('/') not in watched_pal_knits:continue
+            amount=price(text(cls(n,'price')));status=labels(cls(n,'ico_box'))
         elif adapter=='dot':
             if n.tag!='a' or not re.search(r'^/'+re.escape(meta['slug'])+r'/disp/item/\d+/',n.attrs.get('href','')):continue
             if parse_qs(urlsplit(source).query).get('dispNo')!=['001001']:continue
