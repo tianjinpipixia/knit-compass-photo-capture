@@ -3,12 +3,12 @@
   "schema_version": "2.0",
   "collector": "CHATGPT_OFFICIAL_DIRECT",
   "collection_method": "DIRECT_HTTP_NO_AI_API",
-  "observed_date": "2026-12-07",
-  "generated_at_utc": "2026-12-06T22:41:30.235740+00:00",
+  "observed_date": "2026-12-08",
+  "generated_at_utc": "2026-12-07T20:40:14.681192+00:00",
   "active_brand_count": 65,
   "attempted_brand_count": 65,
-  "product_observed_brand_count": 38,
-  "product_count": 1847,
+  "product_observed_brand_count": 30,
+  "product_count": 1658,
   "complete_brand_count": 0,
   "unresolved_brand_ids": [
     "BR-00001",
@@ -78,8 +78,10 @@
     "BR-00077"
   ],
   "not_attempted_brand_ids": [],
-  "pending_page_count": 39,
+  "pending_page_count": 21,
   "scan_status": "PARTIAL_COVERAGE",
+  "newest_configured_brand_count": 58,
+  "newest_observed_brand_count": 29,
   "ai_api_request_count": 0,
   "billing_enabled_by_this_job": false,
   "publication_status": "PUBLISH_HOLD",
@@ -97,12 +99,19 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://www.uniqlo.com/jp/ja/women/sweaters?sort=1"
+        ],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:29:28.108899+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:30:47.422013+00:00",
       "pending_page_urls": [],
       "errors": [
         {
-          "url": "https://www.uniqlo.com/jp/ja/women/sweaters",
+          "url": "https://www.uniqlo.com/jp/ja/women/sweaters?sort=1",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
@@ -121,12 +130,19 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://www.gu-global.com/jp/ja/women/knit-and-cardigan?sort=1"
+        ],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:29:34.298722+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:30:52.603912+00:00",
       "pending_page_urls": [],
       "errors": [
         {
-          "url": "https://www.gu-global.com/jp/ja/women/knit-and-cardigan",
+          "url": "https://www.gu-global.com/jp/ja/women/knit-and-cardigan?sort=1",
           "reason": "HTTPError: HTTP Error 403: Forbidden",
           "http_status": 403
         }
@@ -144,13 +160,18 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "UNVERIFIED",
+        "entry_urls": [],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:38:50.947027+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:37:43.022146+00:00",
       "pending_page_urls": [],
       "errors": [
         {
           "url": "https://www.muji.com/jp/ja/store/cmdty/section/T10031",
-          "reason": "TimeoutError: The read operation timed out"
+          "reason": "timeout: The read operation timed out"
         }
       ],
       "unverified_link_candidate_count": 0
@@ -164,8 +185,16 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://www.junonline.jp/rope-picnic/product/tops/knit-sweater/?orderby=date",
+          "https://www.junonline.jp/rope-picnic/product/tops/cardigan/?orderby=date"
+        ],
+        "observed_page_count": 6
+      },
       "product_count": 56,
-      "last_attempt_at_utc": "2026-12-06T22:38:10.698393+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:37:07.698112+00:00",
       "pending_page_urls": [],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -179,8 +208,16 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 120,
-      "last_attempt_at_utc": "2026-12-06T22:38:19.491856+00:00",
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://www.junonline.jp/vis/product/tops/knit-sweater/?orderby=date",
+          "https://www.junonline.jp/vis/product/tops/cardigan/?orderby=date"
+        ],
+        "observed_page_count": 8
+      },
+      "product_count": 118,
+      "last_attempt_at_utc": "2026-12-07T20:37:20.891731+00:00",
       "pending_page_urls": [],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -194,8 +231,17 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 38,
-      "last_attempt_at_utc": "2026-12-06T22:38:02.548619+00:00",
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://www.dot-st.com/globalwork/disp/itemlist/?mode=&sort=01&groupNm=0&p=1&refineFlg=true&dispNo=001001&dispNoRadio=001001&search_color_cd=&search_size_cd=&search_class_attribute=&search_function_tag=&search_range_price_min=&search_range_price_max=&search_refine_range_min=&search_refine_range_max=&search_price=&goodsType=1&search_campaign=&store_delv_yn=&gift_wrap_yn=&stock=0&pre_rl=",
+          "https://www.dot-st.com/globalwork/disp/itemlist/?dispNo=001001&q=%E3%83%8B%E3%83%83%E3%83%88&sort=01",
+          "https://www.dot-st.com/globalwork/disp/itemlist/?dispNo=001001&q=%E3%82%AB%E3%83%BC%E3%83%87%E3%82%A3%E3%82%AC%E3%83%B3&sort=01"
+        ],
+        "observed_page_count": 3
+      },
+      "product_count": 36,
+      "last_attempt_at_utc": "2026-12-07T20:37:00.991193+00:00",
       "pending_page_urls": [],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -209,8 +255,16 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 58,
-      "last_attempt_at_utc": "2026-12-06T22:32:10.769150+00:00",
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://www.dot-st.com/lowrysfarm/disp/itemlist/?dispNo=001001&q=%E3%83%8B%E3%83%83%E3%83%88&sort=01",
+          "https://www.dot-st.com/lowrysfarm/disp/itemlist/?dispNo=001001&q=%E3%82%AB%E3%83%BC%E3%83%87%E3%82%A3%E3%82%AC%E3%83%B3&sort=01"
+        ],
+        "observed_page_count": 2
+      },
+      "product_count": 59,
+      "last_attempt_at_utc": "2026-12-07T20:33:08.109662+00:00",
       "pending_page_urls": [],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -224,8 +278,16 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 62,
-      "last_attempt_at_utc": "2026-12-06T22:33:16.147838+00:00",
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://www.dot-st.com/studioclip/disp/itemlist/?dispNo=001001&q=%E3%83%8B%E3%83%83%E3%83%88&sort=01",
+          "https://www.dot-st.com/studioclip/disp/itemlist/?dispNo=001001&q=%E3%82%AB%E3%83%BC%E3%83%87%E3%82%A3%E3%82%AC%E3%83%B3&sort=01"
+        ],
+        "observed_page_count": 2
+      },
+      "product_count": 61,
+      "last_attempt_at_utc": "2026-12-07T20:34:14.247785+00:00",
       "pending_page_urls": [],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -239,8 +301,16 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 32,
-      "last_attempt_at_utc": "2026-12-06T22:31:35.713481+00:00",
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://www.dot-st.com/nikoand/disp/itemlist/?dispNo=001001&q=%E3%83%8B%E3%83%83%E3%83%88&sort=01",
+          "https://www.dot-st.com/nikoand/disp/itemlist/?dispNo=001001&q=%E3%82%AB%E3%83%BC%E3%83%87%E3%82%A3%E3%82%AC%E3%83%B3&sort=01"
+        ],
+        "observed_page_count": 2
+      },
+      "product_count": 29,
+      "last_attempt_at_utc": "2026-12-07T20:32:25.324410+00:00",
       "pending_page_urls": [],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -251,12 +321,22 @@
       "coverage": {
         "status": "INCOMPLETE",
         "reasons": [
+          "PAGES_PENDING",
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 3,
-      "last_attempt_at_utc": "2026-12-06T22:30:47.018106+00:00",
-      "pending_page_urls": [],
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://stripe-club.com/brand/earth1999/search?so=NEW"
+        ],
+        "observed_page_count": 6
+      },
+      "product_count": 66,
+      "last_attempt_at_utc": "2026-12-07T20:37:14.388787+00:00",
+      "pending_page_urls": [
+        "https://stripe-club.com/brand/earth1999/search?so=NEW&page=7"
+      ],
       "errors": [],
       "unverified_link_candidate_count": 0
     },
@@ -266,20 +346,23 @@
       "coverage": {
         "status": "INCOMPLETE",
         "reasons": [
-          "ENTRY_NOT_VERIFIED",
-          "FETCH_OR_EXTRACTION_FAILED",
+          "PAGES_PENDING",
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:32:04.942444+00:00",
-      "pending_page_urls": [],
-      "errors": [
-        {
-          "url": "https://stripe-club.com/brand/greenparks/",
-          "reason": "NO_SUPPORTED_PRODUCT_CARDS_OR_DYNAMIC_PAGE"
-        }
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://stripe-club.com/brand/greenparks/search?so=NEW"
+        ],
+        "observed_page_count": 6
+      },
+      "product_count": 54,
+      "last_attempt_at_utc": "2026-12-07T20:37:49.590519+00:00",
+      "pending_page_urls": [
+        "https://stripe-club.com/brand/greenparks/search?so=NEW&page=7"
       ],
+      "errors": [],
       "unverified_link_candidate_count": 0
     },
     {
@@ -290,37 +373,29 @@
         "reasons": [
           "ENTRY_NOT_VERIFIED",
           "FETCH_OR_EXTRACTION_FAILED",
-          "PAGES_PENDING",
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB01/?so=NEW",
+          "https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB02/?so=NEW"
+        ],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:29:40.938374+00:00",
-      "pending_page_urls": [
-        "https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB01/?page=2",
-        "https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB02/?page=2"
-      ],
+      "last_attempt_at_utc": "2026-12-07T20:31:02.843446+00:00",
+      "pending_page_urls": [],
       "errors": [
         {
-          "url": "https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB01/?page=2",
+          "url": "https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB01/?so=NEW",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
         },
         {
-          "url": "https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB02/?page=2",
-          "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
-          "http_status": 403,
-          "access_provider": "AKAMAI"
-        },
-        {
-          "url": "https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB01/",
-          "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
-          "http_status": 403,
-          "access_provider": "AKAMAI"
-        },
-        {
-          "url": "https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB02/",
+          "url": "https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB02/?so=NEW",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
@@ -336,37 +411,29 @@
         "reasons": [
           "ENTRY_NOT_VERIFIED",
           "FETCH_OR_EXTRACTION_FAILED",
-          "PAGES_PENDING",
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://store.world.co.jp/s/brand/index/category/WB/WB01/?so=NEW",
+          "https://store.world.co.jp/s/brand/index/category/WB/WB02/?so=NEW"
+        ],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:32:22.886390+00:00",
-      "pending_page_urls": [
-        "https://store.world.co.jp/s/brand/index/category/WB/WB01/?page=2",
-        "https://store.world.co.jp/s/brand/index/category/WB/WB02/?page=2"
-      ],
+      "last_attempt_at_utc": "2026-12-07T20:33:03.407942+00:00",
+      "pending_page_urls": [],
       "errors": [
         {
-          "url": "https://store.world.co.jp/s/brand/index/category/WB/WB01/?page=2",
+          "url": "https://store.world.co.jp/s/brand/index/category/WB/WB01/?so=NEW",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
         },
         {
-          "url": "https://store.world.co.jp/s/brand/index/category/WB/WB02/?page=2",
-          "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
-          "http_status": 403,
-          "access_provider": "AKAMAI"
-        },
-        {
-          "url": "https://store.world.co.jp/s/brand/index/category/WB/WB01/",
-          "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
-          "http_status": 403,
-          "access_provider": "AKAMAI"
-        },
-        {
-          "url": "https://store.world.co.jp/s/brand/index/category/WB/WB02/",
+          "url": "https://store.world.co.jp/s/brand/index/category/WB/WB02/?so=NEW",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
@@ -382,37 +449,29 @@
         "reasons": [
           "ENTRY_NOT_VERIFIED",
           "FETCH_OR_EXTRACTION_FAILED",
-          "PAGES_PENDING",
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB01/?so=NEW",
+          "https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB02/?so=NEW"
+        ],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:31:29.331881+00:00",
-      "pending_page_urls": [
-        "https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB01/?page=2",
-        "https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB02/?page=2"
-      ],
+      "last_attempt_at_utc": "2026-12-07T20:32:30.076594+00:00",
+      "pending_page_urls": [],
       "errors": [
         {
-          "url": "https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB01/?page=2",
+          "url": "https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB01/?so=NEW",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
         },
         {
-          "url": "https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB02/?page=2",
-          "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
-          "http_status": 403,
-          "access_provider": "AKAMAI"
-        },
-        {
-          "url": "https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB01/",
-          "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
-          "http_status": 403,
-          "access_provider": "AKAMAI"
-        },
-        {
-          "url": "https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB02/",
+          "url": "https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB02/?so=NEW",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
@@ -428,30 +487,29 @@
         "reasons": [
           "ENTRY_NOT_VERIFIED",
           "FETCH_OR_EXTRACTION_FAILED",
-          "PAGES_PENDING",
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://store.world.co.jp/s/brand/grove/category/WB/WB01/?so=NEW",
+          "https://store.world.co.jp/s/brand/grove/category/WB/WB06/?so=NEW"
+        ],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:33:04.376567+00:00",
-      "pending_page_urls": [
-        "https://store.world.co.jp/s/brand/grove/category/WB/WB01/?page=2"
-      ],
+      "last_attempt_at_utc": "2026-12-07T20:33:57.223787+00:00",
+      "pending_page_urls": [],
       "errors": [
         {
-          "url": "https://store.world.co.jp/s/brand/grove/category/WB/WB01/?page=2",
+          "url": "https://store.world.co.jp/s/brand/grove/category/WB/WB01/?so=NEW",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
         },
         {
-          "url": "https://store.world.co.jp/s/brand/grove/category/WB/WB01/",
-          "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
-          "http_status": 403,
-          "access_provider": "AKAMAI"
-        },
-        {
-          "url": "https://store.world.co.jp/s/brand/grove/category/WB/WB06/",
+          "url": "https://store.world.co.jp/s/brand/grove/category/WB/WB06/?so=NEW",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
@@ -468,8 +526,15 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://tokyodesignchannel.com/c/ikka/ikkaladies/ikkalknit/?sort=latest"
+        ],
+        "observed_page_count": 1
+      },
       "product_count": 20,
-      "last_attempt_at_utc": "2026-12-06T22:31:11.611520+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:32:01.440012+00:00",
       "pending_page_urls": [],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -485,8 +550,13 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "UNVERIFIED",
+        "entry_urls": [],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:30:53.633861+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:31:56.813060+00:00",
       "pending_page_urls": [],
       "errors": [
         {
@@ -506,8 +576,16 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 215,
-      "last_attempt_at_utc": "2026-12-06T22:34:39.938910+00:00",
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://www.doclasse.com/item?brand_id=1&category_id=11&order_by=1",
+          "https://www.doclasse.com/item?brand_id=1&category_id=12&order_by=1"
+        ],
+        "observed_page_count": 12
+      },
+      "product_count": 226,
+      "last_attempt_at_utc": "2026-12-07T20:33:29.133091+00:00",
       "pending_page_urls": [],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -523,13 +601,25 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://crosset.onward.co.jp/items?bc=007&gc=2&pp=10&du=2&scc=1004&st=1",
+          "https://crosset.onward.co.jp/items?bc=007&gc=2&pp=10&du=2&scc=1005&st=1"
+        ],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:31:41.657678+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:32:39.494790+00:00",
       "pending_page_urls": [],
       "errors": [
         {
-          "url": "https://crosset.onward.co.jp/shop/anysis",
-          "reason": "NO_SUPPORTED_PRODUCT_CARDS_OR_DYNAMIC_PAGE"
+          "url": "https://crosset.onward.co.jp/items?bc=007&gc=2&pp=10&du=2&scc=1004&st=1",
+          "reason": "ValueError: Source exceeds size limit"
+        },
+        {
+          "url": "https://crosset.onward.co.jp/items?bc=007&gc=2&pp=10&du=2&scc=1005&st=1",
+          "reason": "ValueError: Source exceeds size limit"
         }
       ],
       "unverified_link_candidate_count": 0
@@ -543,8 +633,16 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 65,
-      "last_attempt_at_utc": "2026-12-06T22:33:40.012678+00:00",
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://www.dot-st.com/lepsim/disp/itemlist/?dispNo=001001&q=%E3%83%8B%E3%83%83%E3%83%88&sort=01",
+          "https://www.dot-st.com/lepsim/disp/itemlist/?dispNo=001001&q=%E3%82%AB%E3%83%BC%E3%83%87%E3%82%A3%E3%82%AC%E3%83%B3&sort=01"
+        ],
+        "observed_page_count": 2
+      },
+      "product_count": 64,
+      "last_attempt_at_utc": "2026-12-07T20:34:45.681933+00:00",
       "pending_page_urls": [],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -558,8 +656,16 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://www.dot-st.com/lakole/disp/itemlist/?dispNo=001001&q=%E3%83%8B%E3%83%83%E3%83%88&sort=01",
+          "https://www.dot-st.com/lakole/disp/itemlist/?dispNo=001001&q=%E3%82%AB%E3%83%BC%E3%83%87%E3%82%A3%E3%82%AC%E3%83%B3&sort=01"
+        ],
+        "observed_page_count": 2
+      },
       "product_count": 41,
-      "last_attempt_at_utc": "2026-12-06T22:34:10.013028+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:35:12.853060+00:00",
       "pending_page_urls": [],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -573,8 +679,16 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 34,
-      "last_attempt_at_utc": "2026-12-06T22:34:22.056157+00:00",
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://www.dot-st.com/jeanasis/disp/itemlist/?dispNo=001001&q=%E3%83%8B%E3%83%83%E3%83%88&sort=01",
+          "https://www.dot-st.com/jeanasis/disp/itemlist/?dispNo=001001&q=%E3%82%AB%E3%83%BC%E3%83%87%E3%82%A3%E3%82%AC%E3%83%B3&sort=01"
+        ],
+        "observed_page_count": 2
+      },
+      "product_count": 35,
+      "last_attempt_at_utc": "2026-12-07T20:35:30.934643+00:00",
       "pending_page_urls": [],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -588,8 +702,16 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 54,
-      "last_attempt_at_utc": "2026-12-06T22:34:46.837576+00:00",
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://www.dot-st.com/bayflow/disp/itemlist/?dispNo=001001&q=%E3%83%8B%E3%83%83%E3%83%88&sort=01",
+          "https://www.dot-st.com/bayflow/disp/itemlist/?dispNo=001001&q=%E3%82%AB%E3%83%BC%E3%83%87%E3%82%A3%E3%82%AC%E3%83%B3&sort=01"
+        ],
+        "observed_page_count": 2
+      },
+      "product_count": 53,
+      "last_attempt_at_utc": "2026-12-07T20:35:47.300886+00:00",
       "pending_page_urls": [],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -603,8 +725,16 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 56,
-      "last_attempt_at_utc": "2026-12-06T22:35:06.503024+00:00",
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://www.dot-st.com/hare/disp/itemlist/?dispNo=001001&q=%E3%83%8B%E3%83%83%E3%83%88&sort=01",
+          "https://www.dot-st.com/hare/disp/itemlist/?dispNo=001001&q=%E3%82%AB%E3%83%BC%E3%83%87%E3%82%A3%E3%82%AC%E3%83%B3&sort=01"
+        ],
+        "observed_page_count": 2
+      },
+      "product_count": 57,
+      "last_attempt_at_utc": "2026-12-07T20:36:04.033805+00:00",
       "pending_page_urls": [],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -618,8 +748,16 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://www.dot-st.com/heather/disp/itemlist/?dispNo=001001&q=%E3%83%8B%E3%83%83%E3%83%88&sort=01",
+          "https://www.dot-st.com/heather/disp/itemlist/?dispNo=001001&q=%E3%82%AB%E3%83%BC%E3%83%87%E3%82%A3%E3%82%AC%E3%83%B3&sort=01"
+        ],
+        "observed_page_count": 2
+      },
       "product_count": 55,
-      "last_attempt_at_utc": "2026-12-06T22:35:31.797781+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:36:09.584006+00:00",
       "pending_page_urls": [],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -633,8 +771,16 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://www.dot-st.com/pageboy/disp/itemlist/?dispNo=001001&q=%E3%83%8B%E3%83%83%E3%83%88&sort=01",
+          "https://www.dot-st.com/pageboy/disp/itemlist/?dispNo=001001&q=%E3%82%AB%E3%83%BC%E3%83%87%E3%82%A3%E3%82%AC%E3%83%B3&sort=01"
+        ],
+        "observed_page_count": 2
+      },
       "product_count": 39,
-      "last_attempt_at_utc": "2026-12-06T22:35:38.383987+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:36:15.469831+00:00",
       "pending_page_urls": [],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -648,8 +794,16 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://www.dot-st.com/apartbylowrys/disp/itemlist/?dispNo=001001&q=%E3%83%8B%E3%83%83%E3%83%88&sort=01",
+          "https://www.dot-st.com/apartbylowrys/disp/itemlist/?dispNo=001001&q=%E3%82%AB%E3%83%BC%E3%83%87%E3%82%A3%E3%82%AC%E3%83%B3&sort=01"
+        ],
+        "observed_page_count": 2
+      },
       "product_count": 46,
-      "last_attempt_at_utc": "2026-12-06T22:35:44.868761+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:36:20.808592+00:00",
       "pending_page_urls": [],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -663,8 +817,16 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 31,
-      "last_attempt_at_utc": "2026-12-06T22:35:51.242155+00:00",
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://www.dot-st.com/elura/disp/itemlist/?dispNo=001001&q=%E3%83%8B%E3%83%83%E3%83%88&sort=01",
+          "https://www.dot-st.com/elura/disp/itemlist/?dispNo=001001&q=%E3%82%AB%E3%83%BC%E3%83%87%E3%82%A3%E3%82%AC%E3%83%B3&sort=01"
+        ],
+        "observed_page_count": 2
+      },
+      "product_count": 33,
+      "last_attempt_at_utc": "2026-12-07T20:36:26.269661+00:00",
       "pending_page_urls": [],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -678,8 +840,16 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 34,
-      "last_attempt_at_utc": "2026-12-06T22:35:57.681150+00:00",
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://www.dot-st.com/mystywoman/disp/itemlist/?dispNo=001001&q=%E3%83%8B%E3%83%83%E3%83%88&sort=01",
+          "https://www.dot-st.com/mystywoman/disp/itemlist/?dispNo=001001&q=%E3%82%AB%E3%83%BC%E3%83%87%E3%82%A3%E3%82%AC%E3%83%B3&sort=01"
+        ],
+        "observed_page_count": 2
+      },
+      "product_count": 35,
+      "last_attempt_at_utc": "2026-12-07T20:36:32.339151+00:00",
       "pending_page_urls": [],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -690,13 +860,29 @@
       "coverage": {
         "status": "INCOMPLETE",
         "reasons": [
+          "ENTRY_NOT_VERIFIED",
+          "FETCH_OR_EXTRACTION_FAILED",
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 32,
-      "last_attempt_at_utc": "2026-12-06T22:36:04.160826+00:00",
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://www.dot-st.com/andemiu/disp/itemlist/?dispNo=001001&q=%E3%83%8B%E3%83%83%E3%83%88&sort=01",
+          "https://www.dot-st.com/andemiu/disp/itemlist/?dispNo=001001&q=%E3%82%AB%E3%83%BC%E3%83%87%E3%82%A3%E3%82%AC%E3%83%B3&sort=01"
+        ],
+        "observed_page_count": 1
+      },
+      "product_count": 16,
+      "last_attempt_at_utc": "2026-12-07T20:37:27.757835+00:00",
       "pending_page_urls": [],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.dot-st.com/andemiu/disp/itemlist/?dispNo=001001&q=%E3%83%8B%E3%83%83%E3%83%88&sort=01",
+          "reason": "HTTPError: HTTP Error 500: 500",
+          "http_status": 500
+        }
+      ],
       "unverified_link_candidate_count": 0
     },
     {
@@ -706,34 +892,35 @@
         "status": "INCOMPLETE",
         "reasons": [
           "ENTRY_NOT_VERIFIED",
-          "FETCH_OR_EXTRACTION_FAILED",
           "PAGES_PENDING",
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 121,
-      "last_attempt_at_utc": "2026-12-06T22:38:27.387607+00:00",
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://stripe-club.com/brand/american-holic/search?so=NEW"
+        ],
+        "observed_page_count": 10
+      },
+      "product_count": 74,
+      "last_attempt_at_utc": "2026-12-07T20:38:06.735941+00:00",
       "pending_page_urls": [
-        "https://stripe-club.com/brand/american-holic/search?so=NEW&page=26",
-        "https://stripe-club.com/brand/american-holic/search?so=NEW&page=15",
-        "https://stripe-club.com/brand/american-holic/search?so=NEW&page=6",
-        "https://stripe-club.com/brand/american-holic/search?so=NEW&page=2",
         "https://stripe-club.com/brand/american-holic/search?rd=02&so=PROF",
-        "https://stripe-club.com/brand/american-holic/search?so=NEW&page=12",
-        "https://stripe-club.com/brand/american-holic/search?so=NEW&page=9",
-        "https://stripe-club.com/brand/american-holic/search?so=NEW&page=24",
-        "https://stripe-club.com/brand/american-holic/search?so=NEW&page=35",
-        "https://stripe-club.com/brand/american-holic/search?so=NEW&page=19",
         "https://stripe-club.com/brand/american-holic/search?so=NEW&page=22",
         "https://stripe-club.com/brand/american-holic/search?so=NEW&page=30",
-        "https://stripe-club.com/brand/american-holic/search?so=NEW&page=4"
+        "https://stripe-club.com/brand/american-holic/search?so=NEW&page=4",
+        "https://stripe-club.com/brand/american-holic/search?so=NEW&page=27",
+        "https://stripe-club.com/brand/american-holic/search?so=NEW&page=16",
+        "https://stripe-club.com/brand/american-holic/search?so=NEW&page=7",
+        "https://stripe-club.com/brand/american-holic/search?so=NEW&page=3",
+        "https://stripe-club.com/brand/american-holic/search?so=NEW&page=13",
+        "https://stripe-club.com/brand/american-holic/search?so=NEW&page=10",
+        "https://stripe-club.com/brand/american-holic/search?so=NEW&page=25",
+        "https://stripe-club.com/brand/american-holic/search?so=NEW&page=36",
+        "https://stripe-club.com/brand/american-holic/search?so=NEW&page=20"
       ],
-      "errors": [
-        {
-          "url": "https://stripe-club.com/brand/american-holic/search?rd=02&so=PROF",
-          "reason": "NO_SUPPORTED_PRODUCT_CARDS_OR_DYNAMIC_PAGE"
-        }
-      ],
+      "errors": [],
       "unverified_link_candidate_count": 0
     },
     {
@@ -742,12 +929,22 @@
       "coverage": {
         "status": "INCOMPLETE",
         "reasons": [
+          "PAGES_PENDING",
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 2,
-      "last_attempt_at_utc": "2026-12-06T22:33:28.179541+00:00",
-      "pending_page_urls": [],
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://stripe-club.com/brand/yeccavecca/search?so=NEW"
+        ],
+        "observed_page_count": 6
+      },
+      "product_count": 64,
+      "last_attempt_at_utc": "2026-12-07T20:38:12.146835+00:00",
+      "pending_page_urls": [
+        "https://stripe-club.com/brand/yeccavecca/search?so=NEW&page=7"
+      ],
       "errors": [],
       "unverified_link_candidate_count": 0
     },
@@ -761,19 +958,19 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 55,
-      "last_attempt_at_utc": "2026-12-06T22:38:58.735900+00:00",
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://crosset.onward.co.jp/items?bc=002&gc=2&pp=10&du=2&scc=1004&st=1",
+          "https://crosset.onward.co.jp/items?bc=002&gc=2&pp=10&du=2&scc=1005&st=1"
+        ],
+        "observed_page_count": 10
+      },
+      "product_count": 25,
+      "last_attempt_at_utc": "2026-12-07T20:37:35.592779+00:00",
       "pending_page_urls": [
-        "https://crosset.onward.co.jp/items?cp=21&pp=10&gc=2&bc=002&du=2&scc=1004",
-        "https://crosset.onward.co.jp/items?cp=18&pp=10&gc=2&bc=002&du=2&scc=1004",
-        "https://crosset.onward.co.jp/items?cp=8&pp=10&gc=2&bc=002&du=2&scc=1004",
-        "https://crosset.onward.co.jp/items?cp=11&pp=10&gc=2&bc=002&du=2&scc=1004",
-        "https://crosset.onward.co.jp/items?cp=24&pp=10&gc=2&bc=002&du=2&scc=1004",
-        "https://crosset.onward.co.jp/items?cp=3&pp=10&gc=2&bc=002&du=2&scc=1004",
-        "https://crosset.onward.co.jp/items?cp=3&pp=10&gc=2&bc=002&du=2&scc=1005",
-        "https://crosset.onward.co.jp/items?cp=14&pp=10&gc=2&bc=002&du=2&scc=1004",
-        "https://crosset.onward.co.jp/items?cp=17&pp=10&gc=2&bc=002&du=2&scc=1004",
-        "https://crosset.onward.co.jp/items?cp=6&pp=10&gc=2&bc=002&du=2&scc=1004"
+        "https://crosset.onward.co.jp/items?cp=6&pp=10&st=1&gc=2&bc=002&du=2&scc=1004",
+        "https://crosset.onward.co.jp/items?cp=6&pp=10&st=1&gc=2&bc=002&du=2&scc=1005"
       ],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -789,13 +986,25 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://crosset.onward.co.jp/items?bc=004&gc=2&pp=10&du=2&scc=1004&st=1",
+          "https://crosset.onward.co.jp/items?bc=004&gc=2&pp=10&du=2&scc=1005&st=1"
+        ],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:33:52.188122+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:34:24.628830+00:00",
       "pending_page_urls": [],
       "errors": [
         {
-          "url": "https://crosset.onward.co.jp/shop/icb",
-          "reason": "NO_SUPPORTED_PRODUCT_CARDS_OR_DYNAMIC_PAGE"
+          "url": "https://crosset.onward.co.jp/items?bc=004&gc=2&pp=10&du=2&scc=1004&st=1",
+          "reason": "ValueError: Source exceeds size limit"
+        },
+        {
+          "url": "https://crosset.onward.co.jp/items?bc=004&gc=2&pp=10&du=2&scc=1005&st=1",
+          "reason": "ValueError: Source exceeds size limit"
         }
       ],
       "unverified_link_candidate_count": 0
@@ -811,13 +1020,25 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://crosset.onward.co.jp/items?bc=005&gc=2&pp=10&du=2&scc=1004&st=1",
+          "https://crosset.onward.co.jp/items?bc=005&gc=2&pp=10&du=2&scc=1005&st=1"
+        ],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:38:35.898737+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:34:51.196102+00:00",
       "pending_page_urls": [],
       "errors": [
         {
-          "url": "https://crosset.onward.co.jp/shop/jiyuku?du=2",
-          "reason": "NO_SUPPORTED_PRODUCT_CARDS_OR_DYNAMIC_PAGE"
+          "url": "https://crosset.onward.co.jp/items?bc=005&gc=2&pp=10&du=2&scc=1004&st=1",
+          "reason": "ValueError: Source exceeds size limit"
+        },
+        {
+          "url": "https://crosset.onward.co.jp/items?bc=005&gc=2&pp=10&du=2&scc=1005&st=1",
+          "reason": "ValueError: Source exceeds size limit"
         }
       ],
       "unverified_link_candidate_count": 0
@@ -832,16 +1053,19 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 62,
-      "last_attempt_at_utc": "2026-12-06T22:39:11.485104+00:00",
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://crosset.onward.co.jp/items?bc=003&gc=2&pp=10&du=2&scc=1004&st=1",
+          "https://crosset.onward.co.jp/items?bc=003&gc=2&pp=10&du=2&scc=1005&st=1"
+        ],
+        "observed_page_count": 10
+      },
+      "product_count": 30,
+      "last_attempt_at_utc": "2026-12-07T20:38:17.459090+00:00",
       "pending_page_urls": [
-        "https://crosset.onward.co.jp/items?cp=5&pp=10&gc=2&bc=003&du=2&scc=1004",
-        "https://crosset.onward.co.jp/items?cp=6&pp=10&gc=2&bc=003&du=2&scc=1005",
-        "https://crosset.onward.co.jp/items?cp=7&pp=10&gc=2&bc=003&du=2&scc=1004",
-        "https://crosset.onward.co.jp/items?cp=12&pp=10&gc=2&bc=003&du=2&scc=1004",
-        "https://crosset.onward.co.jp/items?cp=10&pp=10&gc=2&bc=003&du=2&scc=1004",
-        "https://crosset.onward.co.jp/items?cp=3&pp=10&gc=2&bc=003&du=2&scc=1004",
-        "https://crosset.onward.co.jp/items?cp=4&pp=10&gc=2&bc=003&du=2&scc=1005"
+        "https://crosset.onward.co.jp/items?cp=6&pp=10&st=1&gc=2&bc=003&du=2&scc=1004",
+        "https://crosset.onward.co.jp/items?cp=6&pp=10&st=1&gc=2&bc=003&du=2&scc=1005"
       ],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -857,13 +1081,25 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://crosset.onward.co.jp/items?bc=105&gc=2&pp=10&du=2&scc=1004&st=1",
+          "https://crosset.onward.co.jp/items?bc=105&gc=2&pp=10&du=2&scc=1005&st=1"
+        ],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:29:47.042330+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:31:25.140909+00:00",
       "pending_page_urls": [],
       "errors": [
         {
-          "url": "https://crosset.onward.co.jp/shop/unfilo?du=2",
-          "reason": "NO_SUPPORTED_PRODUCT_CARDS_OR_DYNAMIC_PAGE"
+          "url": "https://crosset.onward.co.jp/items?bc=105&gc=2&pp=10&du=2&scc=1004&st=1",
+          "reason": "ValueError: Source exceeds size limit"
+        },
+        {
+          "url": "https://crosset.onward.co.jp/items?bc=105&gc=2&pp=10&du=2&scc=1005&st=1",
+          "reason": "ValueError: Source exceeds size limit"
         }
       ],
       "unverified_link_candidate_count": 0
@@ -879,18 +1115,26 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://store.world.co.jp/s/brand/indivi/category/WB/WB01/?so=NEW",
+          "https://store.world.co.jp/s/brand/indivi/category/WB/WB02/?so=NEW"
+        ],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:33:34.120446+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:34:30.054548+00:00",
       "pending_page_urls": [],
       "errors": [
         {
-          "url": "https://store.world.co.jp/s/brand/indivi/category/WB/WB01/",
+          "url": "https://store.world.co.jp/s/brand/indivi/category/WB/WB01/?so=NEW",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
         },
         {
-          "url": "https://store.world.co.jp/s/brand/indivi/category/WB/WB02/",
+          "url": "https://store.world.co.jp/s/brand/indivi/category/WB/WB02/?so=NEW",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
@@ -906,30 +1150,29 @@
         "reasons": [
           "ENTRY_NOT_VERIFIED",
           "FETCH_OR_EXTRACTION_FAILED",
-          "PAGES_PENDING",
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://store.world.co.jp/s/brand/untitled/category/WB/WB01/?so=NEW",
+          "https://store.world.co.jp/s/brand/untitled/category/WB/WB02/?so=NEW"
+        ],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:34:04.133237+00:00",
-      "pending_page_urls": [
-        "https://store.world.co.jp/s/brand/untitled/category/WB/WB01/?page=2"
-      ],
+      "last_attempt_at_utc": "2026-12-07T20:34:56.475523+00:00",
+      "pending_page_urls": [],
       "errors": [
         {
-          "url": "https://store.world.co.jp/s/brand/untitled/category/WB/WB01/?page=2",
+          "url": "https://store.world.co.jp/s/brand/untitled/category/WB/WB01/?so=NEW",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
         },
         {
-          "url": "https://store.world.co.jp/s/brand/untitled/category/WB/WB01/",
-          "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
-          "http_status": 403,
-          "access_provider": "AKAMAI"
-        },
-        {
-          "url": "https://store.world.co.jp/s/brand/untitled/category/WB/WB02/",
+          "url": "https://store.world.co.jp/s/brand/untitled/category/WB/WB02/?so=NEW",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
@@ -946,8 +1189,13 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 17,
-      "last_attempt_at_utc": "2026-12-06T22:29:59.998951+00:00",
+      "newest_order": {
+        "state": "UNVERIFIED",
+        "entry_urls": [],
+        "observed_page_count": 0
+      },
+      "product_count": 16,
+      "last_attempt_at_utc": "2026-12-07T20:31:07.903641+00:00",
       "pending_page_urls": [],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -963,8 +1211,13 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "UNVERIFIED",
+        "entry_urls": [],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:31:05.721480+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:32:11.020806+00:00",
       "pending_page_urls": [],
       "errors": [
         {
@@ -987,12 +1240,26 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://baycrews.jp/item/list?q_mtype=1&q_mccate=231&q_mshop=0749&q_ssort=new",
+          "https://baycrews.jp/item/list?q_mtype=1&q_mccate=223&q_mshop=0749&q_ssort=new"
+        ],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:32:28.836320+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:33:12.922177+00:00",
       "pending_page_urls": [],
       "errors": [
         {
-          "url": "https://baycrews.jp/brand/detail/bcstock",
+          "url": "https://baycrews.jp/item/list?q_mtype=1&q_mccate=231&q_mshop=0749&q_ssort=new",
+          "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
+          "http_status": 403,
+          "access_provider": "AKAMAI"
+        },
+        {
+          "url": "https://baycrews.jp/item/list?q_mtype=1&q_mccate=223&q_mshop=0749&q_ssort=new",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
@@ -1011,18 +1278,26 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://baycrews.jp/item/list?q_mtype=1&q_mccate=231&q_mshop=0999&q_ssort=new",
+          "https://baycrews.jp/item/list?q_mtype=1&q_mccate=223&q_mshop=0999&q_ssort=new"
+        ],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:30:07.698478+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:31:13.283528+00:00",
       "pending_page_urls": [],
       "errors": [
         {
-          "url": "https://baycrews.jp/item/list?q_mccate=231&q_mtype=1&q_mshop=0999",
+          "url": "https://baycrews.jp/item/list?q_mtype=1&q_mccate=231&q_mshop=0999&q_ssort=new",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
         },
         {
-          "url": "https://baycrews.jp/item/list?q_mccate=223&q_mtype=1&q_mshop=0999",
+          "url": "https://baycrews.jp/item/list?q_mtype=1&q_mccate=223&q_mshop=0999&q_ssort=new",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
@@ -1041,8 +1316,13 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "UNVERIFIED",
+        "entry_urls": [],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:30:13.994205+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:31:37.318264+00:00",
       "pending_page_urls": [],
       "errors": [
         {
@@ -1069,12 +1349,26 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://baycrews.jp/item/list?q_mtype=1&q_mccate=231&q_mshop=0284&q_ssort=new",
+          "https://baycrews.jp/item/list?q_mtype=1&q_mccate=223&q_mshop=0284&q_ssort=new"
+        ],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:33:10.258803+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:34:19.460950+00:00",
       "pending_page_urls": [],
       "errors": [
         {
-          "url": "https://baycrews.jp/brand/detail/spickandspan",
+          "url": "https://baycrews.jp/item/list?q_mtype=1&q_mccate=231&q_mshop=0284&q_ssort=new",
+          "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
+          "http_status": 403,
+          "access_provider": "AKAMAI"
+        },
+        {
+          "url": "https://baycrews.jp/item/list?q_mtype=1&q_mccate=223&q_mshop=0284&q_ssort=new",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
@@ -1093,12 +1387,33 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://baycrews.jp/item/list?q_mtype=1&q_mccate=231&q_mshop=0997&q_ssort=new",
+          "https://baycrews.jp/item/list?q_mtype=1&q_mccate=223&q_mshop=0997&q_ssort=new",
+          "https://baycrews.jp/item/list?q_mtype=1&q_mccate=231&q_mshop=0997&q_soutlet=1&q_ssort=new"
+        ],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:33:46.249942+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:35:01.748235+00:00",
       "pending_page_urls": [],
       "errors": [
         {
-          "url": "https://baycrews.jp/brand/detail/iena",
+          "url": "https://baycrews.jp/item/list?q_mtype=1&q_mccate=231&q_mshop=0997&q_ssort=new",
+          "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
+          "http_status": 403,
+          "access_provider": "AKAMAI"
+        },
+        {
+          "url": "https://baycrews.jp/item/list?q_mtype=1&q_mccate=223&q_mshop=0997&q_ssort=new",
+          "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
+          "http_status": 403,
+          "access_provider": "AKAMAI"
+        },
+        {
+          "url": "https://baycrews.jp/item/list?q_mtype=1&q_mccate=231&q_mshop=0997&q_soutlet=1&q_ssort=new",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
@@ -1116,8 +1431,15 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://www.canshop.jp/ise/select?wt=json&rows=100&sort=fsdt%20desc&fq=bd:CAN02&fl=bd,bdName,cd,name,price,mkcode,material,icon,mcn2,mcn3"
+        ],
+        "observed_page_count": 3
+      },
       "product_count": 61,
-      "last_attempt_at_utc": "2026-12-06T22:30:59.687446+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:32:06.087258+00:00",
       "pending_page_urls": [],
       "errors": [
         {
@@ -1138,13 +1460,25 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://crosset.onward.co.jp/items?bc=019&gc=2&pp=10&du=2&scc=1004&st=1",
+          "https://crosset.onward.co.jp/items?bc=019&gc=2&pp=10&du=2&scc=1005&st=1"
+        ],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:35:13.058816+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:35:41.901901+00:00",
       "pending_page_urls": [],
       "errors": [
         {
-          "url": "https://crosset.onward.co.jp/shop/anyfam",
-          "reason": "NO_SUPPORTED_PRODUCT_CARDS_OR_DYNAMIC_PAGE"
+          "url": "https://crosset.onward.co.jp/items?bc=019&gc=2&pp=10&du=2&scc=1004&st=1",
+          "reason": "ValueError: Source exceeds size limit"
+        },
+        {
+          "url": "https://crosset.onward.co.jp/items?bc=019&gc=2&pp=10&du=2&scc=1005&st=1",
+          "reason": "ValueError: Source exceeds size limit"
         }
       ],
       "unverified_link_candidate_count": 0
@@ -1160,13 +1494,18 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "UNVERIFIED",
+        "entry_urls": [],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:39:18.035438+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:38:22.884640+00:00",
       "pending_page_urls": [],
       "errors": [
         {
           "url": "https://www.muji.com/jp/ja/store/cmdty/section/T10013",
-          "reason": "TimeoutError: The read operation timed out"
+          "reason": "timeout: The read operation timed out"
         }
       ],
       "unverified_link_candidate_count": 0
@@ -1182,18 +1521,26 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://usagi-online.com/brand/milaowen/category/AB/AB01/?so=NEW",
+          "https://usagi-online.com/brand/milaowen/category/AB/AB05/?so=NEW"
+        ],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:31:59.121913+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:32:44.400382+00:00",
       "pending_page_urls": [],
       "errors": [
         {
-          "url": "https://usagi-online.com/brand/milaowen/category/AB/AB01/",
+          "url": "https://usagi-online.com/brand/milaowen/category/AB/AB01/?so=NEW",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
         },
         {
-          "url": "https://usagi-online.com/brand/milaowen/category/AB/AB05/",
+          "url": "https://usagi-online.com/brand/milaowen/category/AB/AB05/?so=NEW",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
@@ -1210,8 +1557,16 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://www.junonline.jp/rope/product/tops/knit-sweater/?orderby=date",
+          "https://www.junonline.jp/rope/product/tops/cardigan/?orderby=date"
+        ],
+        "observed_page_count": 5
+      },
       "product_count": 63,
-      "last_attempt_at_utc": "2026-12-06T22:39:05.188860+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:38:01.145104+00:00",
       "pending_page_urls": [],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -1226,10 +1581,18 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 118,
-      "last_attempt_at_utc": "2026-12-06T22:38:43.682710+00:00",
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://www.junonline.jp/adam-et-rope-femme/product/tops/knit-sweater/?orderby=date",
+          "https://www.junonline.jp/adam-et-rope-femme/product/tops/cardigan/?orderby=date"
+        ],
+        "observed_page_count": 6
+      },
+      "product_count": 106,
+      "last_attempt_at_utc": "2026-12-07T20:37:55.667430+00:00",
       "pending_page_urls": [
-        "https://www.junonline.jp/adam-et-rope-femme/product/tops/cardigan/?page=3"
+        "https://www.junonline.jp/adam-et-rope-femme/product/tops/cardigan/?orderby=date&page=4"
       ],
       "errors": [],
       "unverified_link_candidate_count": 0
@@ -1240,13 +1603,27 @@
       "coverage": {
         "status": "INCOMPLETE",
         "reasons": [
+          "ENTRY_NOT_VERIFIED",
+          "FETCH_OR_EXTRACTION_FAILED",
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 25,
-      "last_attempt_at_utc": "2026-12-06T22:30:32.989877+00:00",
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://www.palcloset.jp/display/display/?b=gallardagalante&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM"
+        ],
+        "observed_page_count": 0
+      },
+      "product_count": 0,
+      "last_attempt_at_utc": "2026-12-07T20:31:32.032274+00:00",
       "pending_page_urls": [],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.palcloset.jp/display/display/?b=gallardagalante&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM",
+          "reason": "NEWEST_LISTING_SCOPE_CHANGED"
+        }
+      ],
       "unverified_link_candidate_count": 0
     },
     {
@@ -1255,13 +1632,27 @@
       "coverage": {
         "status": "INCOMPLETE",
         "reasons": [
+          "ENTRY_NOT_VERIFIED",
+          "FETCH_OR_EXTRACTION_FAILED",
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 29,
-      "last_attempt_at_utc": "2026-12-06T22:32:40.600024+00:00",
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://www.palcloset.jp/display/display/?b=whimgazette&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM"
+        ],
+        "observed_page_count": 0
+      },
+      "product_count": 0,
+      "last_attempt_at_utc": "2026-12-07T20:33:17.832206+00:00",
       "pending_page_urls": [],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.palcloset.jp/display/display/?b=whimgazette&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM",
+          "reason": "NEWEST_LISTING_SCOPE_CHANGED"
+        }
+      ],
       "unverified_link_candidate_count": 0
     },
     {
@@ -1270,13 +1661,27 @@
       "coverage": {
         "status": "INCOMPLETE",
         "reasons": [
+          "ENTRY_NOT_VERIFIED",
+          "FETCH_OR_EXTRACTION_FAILED",
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 24,
-      "last_attempt_at_utc": "2026-12-06T22:33:22.157126+00:00",
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://www.palcloset.jp/display/display/?b=loungedress&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM"
+        ],
+        "observed_page_count": 0
+      },
+      "product_count": 0,
+      "last_attempt_at_utc": "2026-12-07T20:34:08.972505+00:00",
       "pending_page_urls": [],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.palcloset.jp/display/display/?b=loungedress&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM",
+          "reason": "NEWEST_LISTING_SCOPE_CHANGED"
+        }
+      ],
       "unverified_link_candidate_count": 0
     },
     {
@@ -1285,13 +1690,27 @@
       "coverage": {
         "status": "INCOMPLETE",
         "reasons": [
+          "ENTRY_NOT_VERIFIED",
+          "FETCH_OR_EXTRACTION_FAILED",
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 31,
-      "last_attempt_at_utc": "2026-12-06T22:33:58.140730+00:00",
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://www.palcloset.jp/display/display/?b=rivedroite&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM"
+        ],
+        "observed_page_count": 0
+      },
+      "product_count": 0,
+      "last_attempt_at_utc": "2026-12-07T20:34:40.492723+00:00",
       "pending_page_urls": [],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.palcloset.jp/display/display/?b=rivedroite&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM",
+          "reason": "NEWEST_LISTING_SCOPE_CHANGED"
+        }
+      ],
       "unverified_link_candidate_count": 0
     },
     {
@@ -1300,13 +1719,27 @@
       "coverage": {
         "status": "INCOMPLETE",
         "reasons": [
+          "ENTRY_NOT_VERIFIED",
+          "FETCH_OR_EXTRACTION_FAILED",
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 28,
-      "last_attempt_at_utc": "2026-12-06T22:34:16.115608+00:00",
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://www.palcloset.jp/display/display/?b=doudou&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM"
+        ],
+        "observed_page_count": 0
+      },
+      "product_count": 0,
+      "last_attempt_at_utc": "2026-12-07T20:35:07.420421+00:00",
       "pending_page_urls": [],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.palcloset.jp/display/display/?b=doudou&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM",
+          "reason": "NEWEST_LISTING_SCOPE_CHANGED"
+        }
+      ],
       "unverified_link_candidate_count": 0
     },
     {
@@ -1315,13 +1748,27 @@
       "coverage": {
         "status": "INCOMPLETE",
         "reasons": [
+          "ENTRY_NOT_VERIFIED",
+          "FETCH_OR_EXTRACTION_FAILED",
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 17,
-      "last_attempt_at_utc": "2026-12-06T22:34:34.057927+00:00",
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://www.palcloset.jp/display/display/?b=shenery&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM"
+        ],
+        "observed_page_count": 0
+      },
+      "product_count": 0,
+      "last_attempt_at_utc": "2026-12-07T20:35:18.201333+00:00",
       "pending_page_urls": [],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.palcloset.jp/display/display/?b=shenery&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM",
+          "reason": "NEWEST_LISTING_SCOPE_CHANGED"
+        }
+      ],
       "unverified_link_candidate_count": 0
     },
     {
@@ -1330,13 +1777,27 @@
       "coverage": {
         "status": "INCOMPLETE",
         "reasons": [
+          "ENTRY_NOT_VERIFIED",
+          "FETCH_OR_EXTRACTION_FAILED",
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 11,
-      "last_attempt_at_utc": "2026-12-06T22:34:53.751885+00:00",
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://www.palcloset.jp/display/display/?b=croisiere&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM"
+        ],
+        "observed_page_count": 0
+      },
+      "product_count": 0,
+      "last_attempt_at_utc": "2026-12-07T20:35:36.481694+00:00",
       "pending_page_urls": [],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.palcloset.jp/display/display/?b=croisiere&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM",
+          "reason": "NEWEST_LISTING_SCOPE_CHANGED"
+        }
+      ],
       "unverified_link_candidate_count": 0
     },
     {
@@ -1345,13 +1806,27 @@
       "coverage": {
         "status": "INCOMPLETE",
         "reasons": [
+          "ENTRY_NOT_VERIFIED",
+          "FETCH_OR_EXTRACTION_FAILED",
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 40,
-      "last_attempt_at_utc": "2026-12-06T22:35:00.022247+00:00",
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://www.palcloset.jp/display/display/?b=laboutiquebonbon&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM"
+        ],
+        "observed_page_count": 0
+      },
+      "product_count": 0,
+      "last_attempt_at_utc": "2026-12-07T20:35:53.171726+00:00",
       "pending_page_urls": [],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.palcloset.jp/display/display/?b=laboutiquebonbon&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM",
+          "reason": "NEWEST_LISTING_SCOPE_CHANGED"
+        }
+      ],
       "unverified_link_candidate_count": 0
     },
     {
@@ -1360,13 +1835,27 @@
       "coverage": {
         "status": "INCOMPLETE",
         "reasons": [
+          "ENTRY_NOT_VERIFIED",
+          "FETCH_OR_EXTRACTION_FAILED",
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 25,
-      "last_attempt_at_utc": "2026-12-06T22:35:19.336562+00:00",
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://www.palcloset.jp/display/display/?b=naturalcouture&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM"
+        ],
+        "observed_page_count": 0
+      },
+      "product_count": 0,
+      "last_attempt_at_utc": "2026-12-07T20:35:58.599775+00:00",
       "pending_page_urls": [],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.palcloset.jp/display/display/?b=naturalcouture&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM",
+          "reason": "NEWEST_LISTING_SCOPE_CHANGED"
+        }
+      ],
       "unverified_link_candidate_count": 0
     },
     {
@@ -1375,13 +1864,28 @@
       "coverage": {
         "status": "INCOMPLETE",
         "reasons": [
+          "ENTRY_NOT_VERIFIED",
+          "FETCH_OR_EXTRACTION_FAILED",
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
-      "product_count": 27,
-      "last_attempt_at_utc": "2026-12-06T22:31:53.304261+00:00",
+      "newest_order": {
+        "state": "OBSERVED",
+        "entry_urls": [
+          "https://www.palcloset.jp/display/display/?b=discoat&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM",
+          "https://www.palcloset.jp/display/display/?mode=zSearch&b=discoat&c=1104&sex=001&SearchItem.SORT_KEY=RELEASE_DM&type=01"
+        ],
+        "observed_page_count": 1
+      },
+      "product_count": 20,
+      "last_attempt_at_utc": "2026-12-07T20:32:49.064932+00:00",
       "pending_page_urls": [],
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.palcloset.jp/display/display/?b=discoat&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM",
+          "reason": "NEWEST_LISTING_SCOPE_CHANGED"
+        }
+      ],
       "unverified_link_candidate_count": 0
     },
     {
@@ -1395,8 +1899,13 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "UNVERIFIED",
+        "entry_urls": [],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:30:26.889596+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:31:42.328167+00:00",
       "pending_page_urls": [],
       "errors": [
         {
@@ -1417,18 +1926,26 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://usagi-online.com/brand/snidel/category/AB/AB01/?so=NEW",
+          "https://usagi-online.com/brand/snidel/category/AB/AB05/?so=NEW"
+        ],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:30:40.503407+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:31:47.095157+00:00",
       "pending_page_urls": [],
       "errors": [
         {
-          "url": "https://usagi-online.com/brand/snidel/category/AB/AB01/",
+          "url": "https://usagi-online.com/brand/snidel/category/AB/AB01/?so=NEW",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
         },
         {
-          "url": "https://usagi-online.com/brand/snidel/category/AB/AB05/",
+          "url": "https://usagi-online.com/brand/snidel/category/AB/AB05/?so=NEW",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
@@ -1447,18 +1964,26 @@
           "SOURCE_SCOPE_AUDIT_REQUIRED"
         ]
       },
+      "newest_order": {
+        "state": "NOT_CONFIRMED",
+        "entry_urls": [
+          "https://baycrews.jp/item/list?q_mtype=1&q_mccate=231&q_mshop=0498&q_ssort=new",
+          "https://baycrews.jp/item/list?q_mtype=1&q_mccate=223&q_mshop=0498&q_ssort=new"
+        ],
+        "observed_page_count": 0
+      },
       "product_count": 0,
-      "last_attempt_at_utc": "2026-12-06T22:31:47.479375+00:00",
+      "last_attempt_at_utc": "2026-12-07T20:32:34.825861+00:00",
       "pending_page_urls": [],
       "errors": [
         {
-          "url": "https://baycrews.jp/item/list?q_mccate=231&q_mtype=1&q_mshop=0498",
+          "url": "https://baycrews.jp/item/list?q_mtype=1&q_mccate=231&q_mshop=0498&q_ssort=new",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
         },
         {
-          "url": "https://baycrews.jp/item/list?q_mccate=223&q_mtype=1&q_mshop=0498",
+          "url": "https://baycrews.jp/item/list?q_mtype=1&q_mccate=223&q_mshop=0498&q_ssort=new",
           "reason": "HTTPError: HTTP Error 403: Forbidden (Akamai)",
           "http_status": 403,
           "access_provider": "AKAMAI"
@@ -1468,8 +1993,8 @@
     }
   ],
   "stage": "check",
-  "artifact_path": "/home/runner/work/knit-compass-photo-capture/knit-compass-photo-capture/data/brand-md-monitoring/direct-scans/2026-12-07/20261206T224130235046Z-check/scan.json",
-  "first_observed_candidate_count": 1,
-  "candidate_delta_count": 1815,
+  "artifact_path": "/Users/chikui/Developer/KnitCompassBrand64Runtime/runs/m1-20261208T053004-1bac3dd1/observations/2026-12-08/20261207T204014676730Z-check/scan.json",
+  "first_observed_candidate_count": 141,
+  "candidate_delta_count": 1104,
   "baseline_initialization_count": 0
 }
