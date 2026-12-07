@@ -6,6 +6,7 @@ pages stay in the unresolved queue; old products are never deleted on absence.
 """
 import argparse
 import brand_direct_adapters as adapters
+import brand64_listing_order as listing_order
 from jun_care_labels import ASSET_ORIGIN, REVIEWED_PATHS, care_from_strip
 from official_care_text import add_world_listing_features, dot_detail, dot_detail_request, read_care_detail
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -412,6 +413,16 @@ def scan_brand(bid,meta,fetch, *, page_urls=None, max_pages=4, include_details=F
             if any(marker in html for marker in ('bm-verify=', '/_Incapsula_Resource', 'cf-chl-')):
                 row['errors'].append({'url':url,'reason':'SOURCE_ACCESS_CHALLENGE: verification page returned; no bypass attempted'})
                 continue
+            if listing_order.newest(url, meta) and not listing_order.same_request(url, evidence['url'], meta):
+                row['errors'].append({'url': url, 'reason': 'NEWEST_LISTING_SCOPE_CHANGED'})
+                continue
+            if meta.get('adapter') == 'baycrews' and listing_order.newest(url, meta):
+                selected = next((n for n in doc.root.walk() if n.tag == 'select'
+                                 and n.attrs.get('id') == 'sort-select'), None)
+                if selected and not any(n.tag == 'option' and 'selected' in n.attrs and n.attrs.get('value') == 'new'
+                                        for n in selected.walk()):
+                    row['errors'].append({'url': url, 'reason': 'NEWEST_LISTING_ORDER_NOT_SELECTED'})
+                    continue
             items=jun_items(doc,evidence['url'],meta) if meta.get('adapter')=='jun' else adapters.extract(doc,evidence['url'],meta)
             if meta.get('adapter')=='canshop':items=adapters.extract_json(html,evidence['url'],meta)
             if not items:items=generic_items(doc,evidence['url'],meta)
@@ -425,12 +436,13 @@ def scan_brand(bid,meta,fetch, *, page_urls=None, max_pages=4, include_details=F
                 baycrews_next=meta.get('adapter')=='baycrews' and a.has_class('next')
                 onward_next=meta.get('adapter')=='onward-listing' and a.has_class('c-pagination__next')
                 source_parts=urlsplit(evidence['url'])
-                stripe_listing=(meta.get('adapter')=='stripe' and meta.get('slug')=='american-holic' and
+                stripe_listing=(meta.get('adapter')=='stripe' and meta.get('slug') and
                     source_parts.scheme=='https' and source_parts.hostname=='stripe-club.com' and
-                    source_parts.path=='/brand/american-holic/search')
+                    source_parts.path==f"/brand/{meta['slug']}/search")
                 stripe_next=stripe_listing and (not label or label.isdigit())
                 if 'next' not in a.attrs.get('rel','').split() and not re.fullmatch(r'次へ|次のページ|NEXT|Next|次',label) and not baycrews_next and not onward_next and not stripe_next:continue
-                next_url=urljoin(evidence['url'],a.attrs['href'])
+                next_url=listing_order.safe_next(evidence['url'], urljoin(evidence['url'],a.attrs['href']), meta)
+                if not next_url:continue
                 if stripe_listing and urlsplit(next_url).scheme!='https':continue
                 if meta.get('adapter') in {'doclasse', 'onward-listing'} or stripe_listing:
                     page_key = 'cp' if meta['adapter']=='onward-listing' else 'page'
@@ -505,7 +517,12 @@ def product_identity(item):
     return canonical(item.get('product_url', '')).rstrip('/')
 
 
-def merge_product(previous, item):
+def merge_product(previous, item, *, prefer_regular=True):
+    # Keep the standard listing as the same-day primary record if both
+    # channels contain the same SKU. Source-page evidence remains separate.
+    if (prefer_regular and previous and previous.get('listing_channel') == 'REGULAR'
+            and item.get('listing_channel') == 'OUTLET'):
+        return previous.copy()
     merged = {**(previous or {}), **item}
     if not product_identity(item).startswith('doclasse:'):
         return merged
@@ -556,7 +573,7 @@ def update_baseline(rows, known, date, *, baseline_initialization=False):
             if item.get('scope_status')!='BRAND_AND_KNIT_PATH_MATCHED': continue
             identity=row['brand_id']+'|'+product_identity(item)
             key=identity_index.get(identity, row['brand_id']+'|'+item['product_url']); before=known.get(key)
-            item=merge_product(before, item)
+            item=merge_product(before, item, prefer_regular=bool(before and before.get('last_seen_date') == date))
             if before: item={**item, 'product_url':before['product_url']}
             identity_index[identity]=key
             record={**(before or {}),**item,'brand_id':row['brand_id'],'brand_name':row['brand_name'],
@@ -566,7 +583,9 @@ def update_baseline(rows, known, date, *, baseline_initialization=False):
                 changes.append({**record,
                     'delta_type':'BASELINE_INITIALIZATION' if baseline_initialization else 'FIRST_OBSERVED_CANDIDATE',
                     'is_new_release_confirmed':False})
-            elif any(before.get(k)!=item.get(k) for k in ('display_price','status_labels','product_name')):
+            elif (not (before.get('listing_channel') and item.get('listing_channel')
+                       and before['listing_channel'] != item['listing_channel'])
+                  and any(before.get(k)!=item.get(k) for k in ('display_price','status_labels','product_name'))):
                 changes.append({**record,'delta_type':'OBSERVED_FIELD_CHANGE','previous_values':{k:before.get(k) for k in ('display_price','status_labels','product_name')}})
             known[key]=record
     return known,changes

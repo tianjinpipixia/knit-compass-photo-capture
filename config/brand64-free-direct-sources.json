@@ -5,16 +5,22 @@
     "BR-00001": {
       "brand_name": "UNIQLO",
       "entry_urls": [
-        "https://www.uniqlo.com/jp/ja/women/sweaters"
+        "https://www.uniqlo.com/jp/ja/women/sweaters?sort=1"
       ],
-      "adapter": "fr"
+      "adapter": "fr",
+      "superseded_entry_urls": [
+        "https://www.uniqlo.com/jp/ja/women/sweaters"
+      ]
     },
     "BR-00002": {
       "brand_name": "GU",
       "entry_urls": [
-        "https://www.gu-global.com/jp/ja/women/knit-and-cardigan"
+        "https://www.gu-global.com/jp/ja/women/knit-and-cardigan?sort=1"
       ],
-      "adapter": "fr"
+      "adapter": "fr",
+      "superseded_entry_urls": [
+        "https://www.gu-global.com/jp/ja/women/knit-and-cardigan"
+      ]
     },
     "BR-00003": {
       "brand_name": "MUJI",
@@ -26,8 +32,8 @@
     "BR-00004": {
       "brand_name": "ROPÉ PICNIC",
       "entry_urls": [
-        "https://www.junonline.jp/rope-picnic/product/tops/knit-sweater/",
-        "https://www.junonline.jp/rope-picnic/product/tops/cardigan/"
+        "https://www.junonline.jp/rope-picnic/product/tops/knit-sweater/?orderby=date",
+        "https://www.junonline.jp/rope-picnic/product/tops/cardigan/?orderby=date"
       ],
       "adapter": "jun",
       "slug": "rope-picnic",
@@ -61,17 +67,25 @@
         "exclude": "weekly delivery-schedule comparison",
         "baseline_only_when_date_unknown": true,
         "notify_only_important_change": true
-      }
+      },
+      "superseded_entry_urls": [
+        "https://www.junonline.jp/rope-picnic/product/tops/knit-sweater/",
+        "https://www.junonline.jp/rope-picnic/product/tops/cardigan/"
+      ]
     },
     "BR-00005": {
       "brand_name": "VIS",
       "entry_urls": [
-        "https://www.junonline.jp/vis/product/tops/knit-sweater/",
-        "https://www.junonline.jp/vis/product/tops/cardigan/"
+        "https://www.junonline.jp/vis/product/tops/knit-sweater/?orderby=date",
+        "https://www.junonline.jp/vis/product/tops/cardigan/?orderby=date"
       ],
       "adapter": "jun",
       "slug": "vis",
-      "max_retry_pages": 8
+      "max_retry_pages": 8,
+      "superseded_entry_urls": [
+        "https://www.junonline.jp/vis/product/tops/knit-sweater/",
+        "https://www.junonline.jp/vis/product/tops/cardigan/"
+      ]
     },
     "BR-00006": {
       "brand_name": "GLOBAL WORK",
@@ -120,68 +134,91 @@
     "BR-00010": {
       "brand_name": "earth music&ecology",
       "entry_urls": [
-        "https://stripe-club.com/brand/earth1999/"
+        "https://stripe-club.com/brand/earth1999/search?so=NEW"
       ],
       "adapter": "stripe",
-      "slug": "earth1999"
+      "slug": "earth1999",
+      "superseded_entry_urls": [
+        "https://stripe-club.com/brand/earth1999/"
+      ]
     },
     "BR-00011": {
       "brand_name": "Green Parks",
       "entry_urls": [
-        "https://stripe-club.com/brand/greenparks/"
+        "https://stripe-club.com/brand/greenparks/search?so=NEW"
       ],
       "adapter": "stripe",
-      "slug": "greenparks"
+      "slug": "greenparks",
+      "superseded_entry_urls": [
+        "https://stripe-club.com/brand/greenparks/"
+      ]
     },
     "BR-00012": {
       "brand_name": "OPAQUE.CLIP",
       "entry_urls": [
-        "https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB01/",
-        "https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB02/"
+        "https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB01/?so=NEW",
+        "https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB02/?so=NEW"
       ],
       "adapter": "world",
       "slug": "opaque-clip",
-      "women_category_entry": true
+      "women_category_entry": true,
+      "superseded_entry_urls": [
+        "https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB01/",
+        "https://store.world.co.jp/s/brand/opaque-clip/category/WB/WB02/"
+      ]
     },
     "BR-00013": {
       "brand_name": "index",
       "entry_urls": [
-        "https://store.world.co.jp/s/brand/index/category/WB/WB01/",
-        "https://store.world.co.jp/s/brand/index/category/WB/WB02/"
+        "https://store.world.co.jp/s/brand/index/category/WB/WB01/?so=NEW",
+        "https://store.world.co.jp/s/brand/index/category/WB/WB02/?so=NEW"
       ],
       "adapter": "world",
       "slug": "index",
-      "women_category_entry": true
+      "women_category_entry": true,
+      "superseded_entry_urls": [
+        "https://store.world.co.jp/s/brand/index/category/WB/WB01/",
+        "https://store.world.co.jp/s/brand/index/category/WB/WB02/"
+      ]
     },
     "BR-00014": {
       "brand_name": "SHOO・LA・RUE",
       "entry_urls": [
-        "https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB01/",
-        "https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB02/"
+        "https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB01/?so=NEW",
+        "https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB02/?so=NEW"
       ],
       "adapter": "world",
       "slug": "shoo-la-rue",
-      "women_category_entry": true
+      "women_category_entry": true,
+      "superseded_entry_urls": [
+        "https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB01/",
+        "https://store.world.co.jp/s/brand/shoo-la-rue/category/WB/WB02/"
+      ]
     },
     "BR-00015": {
       "brand_name": "grove",
       "entry_urls": [
-        "https://store.world.co.jp/s/brand/grove/category/WB/WB01/",
-        "https://store.world.co.jp/s/brand/grove/category/WB/WB06/"
+        "https://store.world.co.jp/s/brand/grove/category/WB/WB01/?so=NEW",
+        "https://store.world.co.jp/s/brand/grove/category/WB/WB06/?so=NEW"
       ],
       "adapter": "world",
       "slug": "grove",
       "women_category_entry": true,
       "superseded_entry_urls": [
-        "https://store.world.co.jp/s/brand/grove/category/WB/WB02/"
+        "https://store.world.co.jp/s/brand/grove/category/WB/WB02/",
+        "https://store.world.co.jp/s/brand/grove/category/WB/WB01/",
+        "https://store.world.co.jp/s/brand/grove/category/WB/WB06/"
       ]
     },
     "BR-00016": {
       "brand_name": "ikka",
       "entry_urls": [
-        "https://tokyodesignchannel.com/c/ikka/ikkaladies/ikkalknit/"
+        "https://tokyodesignchannel.com/c/ikka/ikkaladies/ikkalknit/?sort=latest"
       ],
-      "adapter": "ikka"
+      "adapter": "ikka",
+      "superseded_entry_urls": [
+        "https://tokyodesignchannel.com/c/ikka/ikkaladies/ikkalknit/"
+      ]
     },
     "BR-00017": {
       "brand_name": "coen",
@@ -192,21 +229,29 @@
     "BR-00018": {
       "brand_name": "DoCLASSE",
       "entry_urls": [
-        "https://www.doclasse.com/item?brand_id=1&category_id=11",
-        "https://www.doclasse.com/item?brand_id=1&category_id=12",
+        "https://www.doclasse.com/item?brand_id=1&category_id=11&order_by=1",
+        "https://www.doclasse.com/item?brand_id=1&category_id=12&order_by=1",
         "https://www.doclasse.com/ladies/feature/newarrival"
       ],
       "adapter": "doclasse",
       "superseded_entry_urls": [
-        "https://www.doclasse.com/"
+        "https://www.doclasse.com/",
+        "https://www.doclasse.com/item?brand_id=1&category_id=11",
+        "https://www.doclasse.com/item?brand_id=1&category_id=12"
       ],
       "max_pages_per_stage": 16
     },
     "BR-00019": {
       "brand_name": "any SiS",
       "entry_urls": [
+        "https://crosset.onward.co.jp/items?bc=007&gc=2&pp=10&du=2&scc=1004&st=1",
+        "https://crosset.onward.co.jp/items?bc=007&gc=2&pp=10&du=2&scc=1005&st=1"
+      ],
+      "superseded_entry_urls": [
         "https://crosset.onward.co.jp/shop/anysis"
-      ]
+      ],
+      "adapter": "onward-listing",
+      "brand_code": "007"
     },
     "BR-00021": {
       "brand_name": "LEPSIM",
@@ -326,48 +371,67 @@
     "BR-00036": {
       "brand_name": "YECCA VECCA",
       "entry_urls": [
-        "https://stripe-club.com/brand/yeccavecca/"
+        "https://stripe-club.com/brand/yeccavecca/search?so=NEW"
       ],
       "adapter": "stripe",
-      "slug": "yeccavecca"
+      "slug": "yeccavecca",
+      "superseded_entry_urls": [
+        "https://stripe-club.com/brand/yeccavecca/"
+      ]
     },
     "BR-00039": {
       "brand_name": "23区",
       "entry_urls": [
-        "https://crosset.onward.co.jp/items?bc=002&gc=2&pp=10&du=2&scc=1004",
-        "https://crosset.onward.co.jp/items?bc=002&gc=2&pp=10&du=2&scc=1005"
+        "https://crosset.onward.co.jp/items?bc=002&gc=2&pp=10&du=2&scc=1004&st=1",
+        "https://crosset.onward.co.jp/items?bc=002&gc=2&pp=10&du=2&scc=1005&st=1"
       ],
       "adapter": "onward-listing",
       "brand_code": "002",
       "superseded_entry_urls": [
-        "https://crosset.onward.co.jp/shop/23ku"
+        "https://crosset.onward.co.jp/shop/23ku",
+        "https://crosset.onward.co.jp/items?bc=002&gc=2&pp=10&du=2&scc=1004",
+        "https://crosset.onward.co.jp/items?bc=002&gc=2&pp=10&du=2&scc=1005"
       ],
       "max_retry_pages": 8
     },
     "BR-00040": {
       "brand_name": "ICB",
       "entry_urls": [
+        "https://crosset.onward.co.jp/items?bc=004&gc=2&pp=10&du=2&scc=1004&st=1",
+        "https://crosset.onward.co.jp/items?bc=004&gc=2&pp=10&du=2&scc=1005&st=1"
+      ],
+      "superseded_entry_urls": [
         "https://crosset.onward.co.jp/shop/icb"
-      ]
+      ],
+      "adapter": "onward-listing",
+      "brand_code": "004"
     },
     "BR-00041": {
       "brand_name": "自由区",
       "entry_urls": [
+        "https://crosset.onward.co.jp/items?bc=005&gc=2&pp=10&du=2&scc=1004&st=1",
+        "https://crosset.onward.co.jp/items?bc=005&gc=2&pp=10&du=2&scc=1005&st=1"
+      ],
+      "superseded_entry_urls": [
         "https://crosset.onward.co.jp/shop/jiyuku?du=2"
-      ]
+      ],
+      "adapter": "onward-listing",
+      "brand_code": "005"
     },
     "BR-00042": {
       "brand_name": "組曲",
       "entry_urls": [
-        "https://crosset.onward.co.jp/items?bc=003&gc=2&pp=10&du=2&scc=1004",
-        "https://crosset.onward.co.jp/items?bc=003&gc=2&pp=10&du=2&scc=1005"
+        "https://crosset.onward.co.jp/items?bc=003&gc=2&pp=10&du=2&scc=1004&st=1",
+        "https://crosset.onward.co.jp/items?bc=003&gc=2&pp=10&du=2&scc=1005&st=1"
       ],
       "adapter": "onward-listing",
       "brand_code": "003",
       "superseded_entry_urls": [
         "https://crosset.onward.co.jp/items?bc=003&gc=2&pp=30",
         "https://crosset.onward.co.jp/items?bc=003&gc=2&pp=30&du=2&cp=17",
-        "https://crosset.onward.co.jp/shop/kumikyoku?du=1"
+        "https://crosset.onward.co.jp/shop/kumikyoku?du=1",
+        "https://crosset.onward.co.jp/items?bc=003&gc=2&pp=10&du=2&scc=1004",
+        "https://crosset.onward.co.jp/items?bc=003&gc=2&pp=10&du=2&scc=1005"
       ],
       "source_change_note": "2026-10-07: verified women knit/cardigan category listings, ten cards per page; coverage audit remains required.",
       "max_retry_pages": 8
@@ -375,30 +439,43 @@
     "BR-00047": {
       "brand_name": "UNFILO",
       "entry_urls": [
+        "https://crosset.onward.co.jp/items?bc=105&gc=2&pp=10&du=2&scc=1004&st=1",
+        "https://crosset.onward.co.jp/items?bc=105&gc=2&pp=10&du=2&scc=1005&st=1"
+      ],
+      "adapter": "onward-listing",
+      "source_change_note": "2026-09-26: explicit WOMEN shop view; exact UNFILO cards only.",
+      "superseded_entry_urls": [
         "https://crosset.onward.co.jp/shop/unfilo?du=2"
       ],
-      "adapter": "onward",
-      "source_change_note": "2026-09-26: explicit WOMEN shop view; exact UNFILO cards only."
+      "brand_code": "105"
     },
     "BR-00049": {
       "brand_name": "INDIVI",
       "entry_urls": [
-        "https://store.world.co.jp/s/brand/indivi/category/WB/WB01/",
-        "https://store.world.co.jp/s/brand/indivi/category/WB/WB02/"
+        "https://store.world.co.jp/s/brand/indivi/category/WB/WB01/?so=NEW",
+        "https://store.world.co.jp/s/brand/indivi/category/WB/WB02/?so=NEW"
       ],
       "adapter": "world",
       "slug": "indivi",
-      "women_category_entry": true
+      "women_category_entry": true,
+      "superseded_entry_urls": [
+        "https://store.world.co.jp/s/brand/indivi/category/WB/WB01/",
+        "https://store.world.co.jp/s/brand/indivi/category/WB/WB02/"
+      ]
     },
     "BR-00050": {
       "brand_name": "UNTITLED",
       "entry_urls": [
-        "https://store.world.co.jp/s/brand/untitled/category/WB/WB01/",
-        "https://store.world.co.jp/s/brand/untitled/category/WB/WB02/"
+        "https://store.world.co.jp/s/brand/untitled/category/WB/WB01/?so=NEW",
+        "https://store.world.co.jp/s/brand/untitled/category/WB/WB02/?so=NEW"
       ],
       "adapter": "world",
       "slug": "untitled",
-      "women_category_entry": true
+      "women_category_entry": true,
+      "superseded_entry_urls": [
+        "https://store.world.co.jp/s/brand/untitled/category/WB/WB01/",
+        "https://store.world.co.jp/s/brand/untitled/category/WB/WB02/"
+      ]
     },
     "BR-00051": {
       "brand_name": "NATURAL BEAUTY BASIC",
@@ -416,19 +493,31 @@
     "BR-00053": {
       "brand_name": "B.C STOCK",
       "entry_urls": [
+        "https://baycrews.jp/item/list?q_mtype=1&q_mccate=231&q_mshop=0749&q_ssort=new",
+        "https://baycrews.jp/item/list?q_mtype=1&q_mccate=223&q_mshop=0749&q_ssort=new"
+      ],
+      "adapter": "baycrews",
+      "slug": "bcstock",
+      "shop_code": "0749",
+      "source_change_note": "Official WOMEN knit/cardigan, newest order; keep shop and category filters.",
+      "superseded_entry_urls": [
         "https://baycrews.jp/brand/detail/bcstock"
       ]
     },
     "BR-00054": {
       "brand_name": "SLOBE IENA",
       "entry_urls": [
-        "https://baycrews.jp/item/list?q_mccate=231&q_mtype=1&q_mshop=0999",
-        "https://baycrews.jp/item/list?q_mccate=223&q_mtype=1&q_mshop=0999"
+        "https://baycrews.jp/item/list?q_mtype=1&q_mccate=231&q_mshop=0999&q_ssort=new",
+        "https://baycrews.jp/item/list?q_mtype=1&q_mccate=223&q_mshop=0999&q_ssort=new"
       ],
       "adapter": "baycrews",
       "slug": "slobe",
       "shop_code": "0999",
-      "source_change_note": "2026-09-26: official WOMEN knit/cardigan listings."
+      "source_change_note": "Official WOMEN knit/cardigan, newest order; keep shop and category filters.",
+      "superseded_entry_urls": [
+        "https://baycrews.jp/item/list?q_mccate=231&q_mtype=1&q_mshop=0999",
+        "https://baycrews.jp/item/list?q_mccate=223&q_mtype=1&q_mshop=0999"
+      ]
     },
     "BR-00055": {
       "brand_name": "green label relaxing",
@@ -446,12 +535,30 @@
     "BR-00056": {
       "brand_name": "Spick & Span",
       "entry_urls": [
+        "https://baycrews.jp/item/list?q_mtype=1&q_mccate=231&q_mshop=0284&q_ssort=new",
+        "https://baycrews.jp/item/list?q_mtype=1&q_mccate=223&q_mshop=0284&q_ssort=new"
+      ],
+      "adapter": "baycrews",
+      "slug": "spickandspan",
+      "shop_code": "0284",
+      "source_change_note": "Official WOMEN knit/cardigan, newest order; keep shop and category filters.",
+      "superseded_entry_urls": [
         "https://baycrews.jp/brand/detail/spickandspan"
       ]
     },
     "BR-00057": {
       "brand_name": "IÉNA",
       "entry_urls": [
+        "https://baycrews.jp/item/list?q_mtype=1&q_mccate=231&q_mshop=0997&q_ssort=new",
+        "https://baycrews.jp/item/list?q_mtype=1&q_mccate=223&q_mshop=0997&q_ssort=new",
+        "https://baycrews.jp/item/list?q_mtype=1&q_mccate=231&q_mshop=0997&q_soutlet=1&q_ssort=new"
+      ],
+      "max_flash_pages": 3,
+      "adapter": "baycrews",
+      "slug": "iena",
+      "shop_code": "0997",
+      "source_change_note": "Official WOMEN knit/cardigan, newest order; keep shop and category filters.",
+      "superseded_entry_urls": [
         "https://baycrews.jp/brand/detail/iena"
       ]
     },
@@ -467,8 +574,14 @@
     "BR-00059": {
       "brand_name": "ANY",
       "entry_urls": [
+        "https://crosset.onward.co.jp/items?bc=019&gc=2&pp=10&du=2&scc=1004&st=1",
+        "https://crosset.onward.co.jp/items?bc=019&gc=2&pp=10&du=2&scc=1005&st=1"
+      ],
+      "superseded_entry_urls": [
         "https://crosset.onward.co.jp/shop/anyfam"
-      ]
+      ],
+      "adapter": "onward-listing",
+      "brand_code": "019"
     },
     "BR-00060": {
       "brand_name": "MUJI Labo",
@@ -480,117 +593,159 @@
     "BR-00062": {
       "brand_name": "Mila Owen",
       "entry_urls": [
-        "https://usagi-online.com/brand/milaowen/category/AB/AB01/",
-        "https://usagi-online.com/brand/milaowen/category/AB/AB05/"
+        "https://usagi-online.com/brand/milaowen/category/AB/AB01/?so=NEW",
+        "https://usagi-online.com/brand/milaowen/category/AB/AB05/?so=NEW"
       ],
       "adapter": "usagi",
-      "slug": "milaowen"
+      "slug": "milaowen",
+      "superseded_entry_urls": [
+        "https://usagi-online.com/brand/milaowen/category/AB/AB01/",
+        "https://usagi-online.com/brand/milaowen/category/AB/AB05/"
+      ]
     },
     "BR-00063": {
       "brand_name": "ROPÉ",
       "entry_urls": [
-        "https://www.junonline.jp/rope/product/tops/knit-sweater/",
-        "https://www.junonline.jp/rope/product/tops/cardigan/"
+        "https://www.junonline.jp/rope/product/tops/knit-sweater/?orderby=date",
+        "https://www.junonline.jp/rope/product/tops/cardigan/?orderby=date"
       ],
       "adapter": "jun",
-      "slug": "rope"
+      "slug": "rope",
+      "superseded_entry_urls": [
+        "https://www.junonline.jp/rope/product/tops/knit-sweater/",
+        "https://www.junonline.jp/rope/product/tops/cardigan/"
+      ]
     },
     "BR-00064": {
       "brand_name": "ADAM ET ROPÉ",
       "entry_urls": [
-        "https://www.junonline.jp/adam-et-rope-femme/product/tops/knit-sweater/",
-        "https://www.junonline.jp/adam-et-rope-femme/product/tops/cardigan/"
+        "https://www.junonline.jp/adam-et-rope-femme/product/tops/knit-sweater/?orderby=date",
+        "https://www.junonline.jp/adam-et-rope-femme/product/tops/cardigan/?orderby=date"
       ],
       "adapter": "jun",
       "slug": "adam-et-rope-femme",
       "brand_aliases": [
         "ADAM ET ROPÉ FEMME",
         "ADAM ET ROPE' FEMME"
+      ],
+      "superseded_entry_urls": [
+        "https://www.junonline.jp/adam-et-rope-femme/product/tops/knit-sweater/",
+        "https://www.junonline.jp/adam-et-rope-femme/product/tops/cardigan/"
       ]
     },
     "BR-00065": {
       "brand_name": "GALLARDAGALANTE",
       "entry_urls": [
-        "https://www.palcloset.jp/display/display/?b=gallardagalante&c=1104,1105&sex=001&SearchItem.SORT_KEY=NEWARRIVAL_DESC"
+        "https://www.palcloset.jp/display/display/?b=gallardagalante&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM"
       ],
       "adapter": "pal",
-      "slug": "gallardagalante"
+      "slug": "gallardagalante",
+      "superseded_entry_urls": [
+        "https://www.palcloset.jp/display/display/?b=gallardagalante&c=1104,1105&sex=001&SearchItem.SORT_KEY=NEWARRIVAL_DESC"
+      ]
     },
     "BR-00066": {
       "brand_name": "Whim Gazette",
       "entry_urls": [
-        "https://www.palcloset.jp/display/display/?b=whimgazette&c=1104,1105&sex=001&SearchItem.SORT_KEY=NEWARRIVAL_DESC"
+        "https://www.palcloset.jp/display/display/?b=whimgazette&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM"
       ],
       "adapter": "pal",
-      "slug": "whimgazette"
+      "slug": "whimgazette",
+      "superseded_entry_urls": [
+        "https://www.palcloset.jp/display/display/?b=whimgazette&c=1104,1105&sex=001&SearchItem.SORT_KEY=NEWARRIVAL_DESC"
+      ]
     },
     "BR-00067": {
       "brand_name": "LOUNGEDRESS",
       "entry_urls": [
-        "https://www.palcloset.jp/display/display/?b=loungedress&c=1104,1105&sex=001&SearchItem.SORT_KEY=NEWARRIVAL_DESC"
+        "https://www.palcloset.jp/display/display/?b=loungedress&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM"
       ],
       "adapter": "pal",
-      "slug": "loungedress"
+      "slug": "loungedress",
+      "superseded_entry_urls": [
+        "https://www.palcloset.jp/display/display/?b=loungedress&c=1104,1105&sex=001&SearchItem.SORT_KEY=NEWARRIVAL_DESC"
+      ]
     },
     "BR-00068": {
       "brand_name": "RIVE DROITE",
       "entry_urls": [
-        "https://www.palcloset.jp/display/display/?b=rivedroite&c=1104,1105&sex=001&SearchItem.SORT_KEY=NEWARRIVAL_DESC"
+        "https://www.palcloset.jp/display/display/?b=rivedroite&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM"
       ],
       "adapter": "pal",
-      "slug": "rivedroite"
+      "slug": "rivedroite",
+      "superseded_entry_urls": [
+        "https://www.palcloset.jp/display/display/?b=rivedroite&c=1104,1105&sex=001&SearchItem.SORT_KEY=NEWARRIVAL_DESC"
+      ]
     },
     "BR-00069": {
       "brand_name": "DOUDOU",
       "entry_urls": [
-        "https://www.palcloset.jp/display/display/?b=doudou&c=1104,1105&sex=001&SearchItem.SORT_KEY=NEWARRIVAL_DESC"
+        "https://www.palcloset.jp/display/display/?b=doudou&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM"
       ],
       "adapter": "pal",
-      "slug": "doudou"
+      "slug": "doudou",
+      "superseded_entry_urls": [
+        "https://www.palcloset.jp/display/display/?b=doudou&c=1104,1105&sex=001&SearchItem.SORT_KEY=NEWARRIVAL_DESC"
+      ]
     },
     "BR-00070": {
       "brand_name": "SHENERY",
       "entry_urls": [
-        "https://www.palcloset.jp/display/display/?b=shenery&c=1104,1105&sex=001&SearchItem.SORT_KEY=NEWARRIVAL_DESC"
+        "https://www.palcloset.jp/display/display/?b=shenery&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM"
       ],
       "adapter": "pal",
-      "slug": "shenery"
+      "slug": "shenery",
+      "superseded_entry_urls": [
+        "https://www.palcloset.jp/display/display/?b=shenery&c=1104,1105&sex=001&SearchItem.SORT_KEY=NEWARRIVAL_DESC"
+      ]
     },
     "BR-00071": {
       "brand_name": "un dix cors",
       "entry_urls": [
-        "https://www.palcloset.jp/display/display/?b=croisiere&c=1104,1105&sex=001&SearchItem.SORT_KEY=NEWARRIVAL_DESC"
+        "https://www.palcloset.jp/display/display/?b=croisiere&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM"
       ],
       "adapter": "pal",
-      "slug": "croisiere"
+      "slug": "croisiere",
+      "superseded_entry_urls": [
+        "https://www.palcloset.jp/display/display/?b=croisiere&c=1104,1105&sex=001&SearchItem.SORT_KEY=NEWARRIVAL_DESC"
+      ]
     },
     "BR-00072": {
       "brand_name": "La boutique BonBon",
       "entry_urls": [
-        "https://www.palcloset.jp/display/display/?b=laboutiquebonbon&c=1104,1105&sex=001&SearchItem.SORT_KEY=NEWARRIVAL_DESC"
+        "https://www.palcloset.jp/display/display/?b=laboutiquebonbon&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM"
       ],
       "adapter": "pal",
-      "slug": "laboutiquebonbon"
+      "slug": "laboutiquebonbon",
+      "superseded_entry_urls": [
+        "https://www.palcloset.jp/display/display/?b=laboutiquebonbon&c=1104,1105&sex=001&SearchItem.SORT_KEY=NEWARRIVAL_DESC"
+      ]
     },
     "BR-00073": {
       "brand_name": "natural couture",
       "entry_urls": [
-        "https://www.palcloset.jp/display/display/?b=naturalcouture&c=1104,1105&sex=001&SearchItem.SORT_KEY=NEWARRIVAL_DESC"
+        "https://www.palcloset.jp/display/display/?b=naturalcouture&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM"
       ],
       "adapter": "pal",
-      "slug": "naturalcouture"
+      "slug": "naturalcouture",
+      "superseded_entry_urls": [
+        "https://www.palcloset.jp/display/display/?b=naturalcouture&c=1104,1105&sex=001&SearchItem.SORT_KEY=NEWARRIVAL_DESC"
+      ]
     },
     "BR-00074": {
       "brand_name": "DISCOAT",
       "entry_urls": [
-        "https://www.palcloset.jp/display/display/?b=discoat&c=1104,1105&sex=001&SearchItem.SORT_KEY=NEWARRIVAL_DESC",
+        "https://www.palcloset.jp/display/display/?b=discoat&c=1104%2C1105&sex=001&SearchItem.SORT_KEY=RELEASE_DM",
         "https://www.palcloset.jp/display/display/?mode=zSearch&b=discoat&c=1104&sex=001&SearchItem.SORT_KEY=RELEASE_DM&type=01"
       ],
       "watch_product_urls": [
         "https://www.palcloset.jp/display/item/DCZ1042205A0021"
       ],
       "adapter": "pal",
-      "slug": "discoat"
+      "slug": "discoat",
+      "superseded_entry_urls": [
+        "https://www.palcloset.jp/display/display/?b=discoat&c=1104,1105&sex=001&SearchItem.SORT_KEY=NEWARRIVAL_DESC"
+      ]
     },
     "BR-00075": {
       "brand_name": "ZARA",
@@ -601,22 +756,31 @@
     "BR-00076": {
       "brand_name": "SNIDEL",
       "entry_urls": [
-        "https://usagi-online.com/brand/snidel/category/AB/AB01/",
-        "https://usagi-online.com/brand/snidel/category/AB/AB05/"
+        "https://usagi-online.com/brand/snidel/category/AB/AB01/?so=NEW",
+        "https://usagi-online.com/brand/snidel/category/AB/AB05/?so=NEW"
       ],
       "adapter": "usagi",
-      "slug": "snidel"
+      "slug": "snidel",
+      "superseded_entry_urls": [
+        "https://usagi-online.com/brand/snidel/category/AB/AB01/",
+        "https://usagi-online.com/brand/snidel/category/AB/AB05/"
+      ]
     },
     "BR-00077": {
       "brand_name": "JOURNAL STANDARD relume",
       "entry_urls": [
-        "https://baycrews.jp/item/list?q_mccate=231&q_mtype=1&q_mshop=0498",
-        "https://baycrews.jp/item/list?q_mccate=223&q_mtype=1&q_mshop=0498"
+        "https://baycrews.jp/item/list?q_mtype=1&q_mccate=231&q_mshop=0498&q_ssort=new",
+        "https://baycrews.jp/item/list?q_mtype=1&q_mccate=223&q_mshop=0498&q_ssort=new"
       ],
       "adapter": "baycrews",
       "slug": "js-relume",
       "shop_code": "0498",
-      "source_change_note": "2026-10-01: owner-approved DEEP_DIVE brand; official WOMEN knit/cardigan listings."
+      "source_change_note": "Official WOMEN knit/cardigan, newest order; keep shop and category filters.",
+      "superseded_entry_urls": [
+        "https://baycrews.jp/item/list?q_mccate=231&q_mtype=1&q_mshop=0498",
+        "https://baycrews.jp/item/list?q_mccate=223&q_mtype=1&q_mshop=0498"
+      ]
     }
-  }
+  },
+  "listing_order_policy": "Prioritize official newest-sorted listing URLs for every registered brand where available; retain other sources and report unverified order separately."
 }
