@@ -94,6 +94,7 @@ class FlashPipelineTests(unittest.TestCase):
         def open_source(request,timeout):
             timeouts.append(timeout)
             if timeout<20:raise TimeoutError('read timed out')
+            response.url=request.full_url
             return response
         with tempfile.TemporaryDirectory() as tmp, patch.object(scan.urllib.request,'build_opener') as opener, patch.object(scan.time,'sleep'):
             opener.return_value.open.side_effect=open_source
@@ -111,7 +112,7 @@ class FlashPipelineTests(unittest.TestCase):
     def test_grove_official_cardigan_entry_replaces_only_incorrect_cutsew_entry(self):
         meta=json.loads((scan.ROOT/'config/brand64-free-direct-sources.json').read_text())['brands']['BR-00015']
         old='https://store.world.co.jp/s/brand/grove/category/WB/WB02/'
-        new=old.replace('WB02','WB06')
+        new=old.replace('WB02','WB06')+'?so=NEW'
         self.assertIn(new,meta['entry_urls']);self.assertNotIn(old,meta['entry_urls'])
         row={'errors':[{'url':old,'reason':'NO_SUPPORTED_PRODUCT_CARDS_OR_DYNAMIC_PAGE'},
                        {'url':new,'reason':'HTTPError: HTTP Error 403: Forbidden'}],

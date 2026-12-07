@@ -117,7 +117,7 @@ def onward_listing_items(doc, source, meta):
     p = urlsplit(source); q = parse_qs(p.query)
     if (p.scheme != 'https' or p.hostname != 'crosset.onward.co.jp' or
             p.path != '/items' or q.get('bc') != [meta.get('brand_code')] or
-            meta.get('brand_code') not in {'002', '003'} or
+            meta.get('brand_code') not in {'002', '003', '004', '005', '007', '019', '105'} or
             q.get('gc') != ['2'] or q.get('du') != ['2'] or
             q.get('scc') not in (['1004'], ['1005'])):
         return []
@@ -167,6 +167,7 @@ def extract(doc,source,meta):
                 and pal_filters.get('c') == ['1104']):
             watched_pal_knits = {canonical(url).rstrip('/') for url in meta.get('watch_product_urls', [])}
     for n in doc.root.walk():
+        listing_channel = None
         name=brand=amount=code='';url='';status=[]
         if adapter=='usagi':
             if not n.has_class('m-item'):continue
@@ -245,6 +246,8 @@ def extract(doc,source,meta):
             url=urljoin(source,n.attrs['href']);name=s.split('¥')[0].replace(meta['brand_name'],'',1).strip();amount=price(s);status=labels(n)
         elif adapter=='baycrews':
             params=parse_qs(urlsplit(source).query)
+            if urlsplit(source).scheme != 'https' or urlsplit(source).hostname != 'baycrews.jp':continue
+            if params.get('q_soutlet', ['0']) not in (['0'], ['1']):continue
             selected_query=(urlsplit(source).path=='/item/list' and
                             params.get('q_mtype')==['1'] and
                             params.get('q_mshop')==[meta.get('shop_code')])
@@ -264,6 +267,7 @@ def extract(doc,source,meta):
             if not matches(brand,meta) or not name:continue
             url=candidate;amount=price(text(cls(card,'price')))
             status=labels(cls(card,'status'))
+            listing_channel = 'OUTLET' if params.get('q_soutlet') == ['1'] else 'REGULAR'
         elif adapter=='urbanresearch':
             if not n.has_class('block-thumbnail-t--goods'):continue
             brand=text(cls(n,'block-thumbnail-t--goods-label'))
@@ -286,6 +290,7 @@ def extract(doc,source,meta):
         if urlsplit(url).hostname!=urlsplit(source).hostname:continue
         url=canonical(url);code=urlsplit(url).path.rstrip('/').split('/')[-1]
         items[url]=record(name,url,amount,status,source,code)
+        if listing_channel: items[url]['listing_channel'] = listing_channel
     return list(items.values())
 
 

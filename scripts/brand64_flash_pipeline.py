@@ -14,6 +14,7 @@ import re
 import time
 
 import run_brand64_free_direct_scan as scan
+import brand64_listing_order as listing_order
 from jun_care_labels import CARE_REVIEW_VERSION
 from official_care_text import CARE_TEXT_ADAPTERS, detail_adapter
 
@@ -36,7 +37,11 @@ def archive_superseded_sources(row, meta, date):
     """Retain explicitly replaced source failures outside the active queue."""
     retired = set(meta.get('superseded_entry_urls', [])) - set(meta.get('entry_urls', []))
     if not retired: return row
-    for url in retired:
+    active = meta.get('entry_urls', [])
+    retired = {url for url in recovery_urls(row)
+               if (url in retired or listing_order.page_family(url, meta, retired))
+               and not listing_order.page_family(url, meta, active)}
+    for url in sorted(retired):
         errors = [e for e in row.get('errors', []) if e.get('url') == url]
         pending = url in row.get('pending_page_urls', [])
         if not errors and not pending: continue
@@ -71,13 +76,13 @@ def retryable_urls(row):
 def merge_row(previous, row, date):
     same_day = previous and previous.get('observed_date') == date
     old = previous if same_day else {}
-    successful = set(row.get('successful_page_urls', []))
-    attempted = set(row.get('attempted_page_urls', []))
+    successful = row.get('successful_page_urls', [])
+    attempted = row.get('attempted_page_urls', [])
     merged = {**row, 'observed_date': date, 'last_attempt_at_utc': scan.now()}
     if previous and previous.get('superseded_sources'):
         merged['superseded_sources'] = previous['superseded_sources']
-    merged['successful_page_urls'] = list(dict.fromkeys(old.get('successful_page_urls', []) + list(successful)))
-    merged['attempted_page_urls'] = list(dict.fromkeys(old.get('attempted_page_urls', []) + list(attempted)))
+    merged['successful_page_urls'] = list(dict.fromkeys(old.get('successful_page_urls', []) + successful))
+    merged['attempted_page_urls'] = list(dict.fromkeys(old.get('attempted_page_urls', []) + attempted))
     merged['errors'] = [e for e in old.get('errors', []) if e.get('url') not in attempted] + row['errors']
     outstanding = [u for u in recovery_urls(previous or {}) if u not in successful and u not in attempted]
     merged['pending_page_urls'] = list(dict.fromkeys(outstanding + row['pending_page_urls']))
@@ -122,6 +127,7 @@ def build_summary(active, sources, rows, date):
         current = row.get('observed_date') == date
         count = sum(i.get('scope_status') == 'BRAND_AND_KNIT_PATH_MATCHED' for i in row.get('surface_items', [])) if current else 0
         statuses.append({'brand_id': bid, 'brand_name': name, 'coverage': check,
+                         'newest_order': listing_order.status(sources.get(bid, {}), row, date),
                          'product_count': count, 'last_attempt_at_utc': row.get('last_attempt_at_utc'),
                          'pending_page_urls': row.get('pending_page_urls', []),
                          'errors': row.get('errors', []),
@@ -137,6 +143,8 @@ def build_summary(active, sources, rows, date):
             'complete_brand_count': len(active)-len(incomplete), 'unresolved_brand_ids': incomplete,
             'not_attempted_brand_ids': missing, 'pending_page_count': sum(len(r['pending_page_urls']) for r in statuses),
             'scan_status': 'COMPLETE_REGISTERED_SCOPE' if not incomplete else 'PARTIAL_COVERAGE',
+            'newest_configured_brand_count': sum(bool(r['newest_order']['entry_urls']) for r in statuses),
+            'newest_observed_brand_count': sum(r['newest_order']['state'] == 'OBSERVED' for r in statuses),
             'ai_api_request_count': 0, 'billing_enabled_by_this_job': False,
             'publication_status': 'PUBLISH_HOLD', 'human_review_required': True,
             'sales_quantity_estimation': 'FORBIDDEN', 'brands': statuses}
@@ -245,10 +253,14 @@ def markdown(summary, events, deep_queue):
     for event in events:
         if event['delta_type'] == 'UNVERIFIED_LISTING_CANDIDATE':
             lines.append('- '+safe(event['brand_name'])+'：[候補商品]('+event['product_url']+') '+safe(event['product_name']))
-    lines += ['', '## ブランド別の確認状況', '', '|ブランド|確認|本日観測商品|残ページ|', '|---|---|---:|---:|']
+    states = {'OBSERVED': '取得済', 'NOT_CONFIRMED': '取得未確認',
+              'NOT_ATTEMPTED': '未巡回', 'UNVERIFIED': '並び順未確認'}
+    lines += ['', '## ブランド別の確認状況', '',
+              '|ブランド|新着順|確認|本日観測商品|残ページ|', '|---|---|---|---:|---:|']
     for r in summary['brands']:
         label = '登録範囲を確認' if r['coverage']['status'] == 'COMPLETE_REGISTERED_SCOPE' else '未完了'
-        lines.append(f"|{r['brand_name']}|{label}|{r['product_count']}|{len(r['pending_page_urls'])}|")
+        order = states[r.get('newest_order', {}).get('state', 'UNVERIFIED')]
+        lines.append(f"|{r['brand_name']}|{order}|{label}|{r['product_count']}|{len(r['pending_page_urls'])}|")
     labels = {'NOT_CHECKED_TODAY': '当日未確認', 'NO_CONFIGURED_SOURCES': '確認先未設定',
               'ENTRY_NOT_VERIFIED': '入口の取得・解析未完了', 'FETCH_OR_EXTRACTION_FAILED': '取得または解析失敗',
               'PAGES_PENDING': '未取得ページあり', 'SOURCE_SCOPE_AUDIT_REQUIRED': '新着・予約・ニット・カーディガンとページ送りの範囲検証待ち',
@@ -348,13 +360,15 @@ class Pipeline:
 
 
 def page_budget(meta, default, stage=None):
-    """Keep the flash stage unchanged; bounded extra pages only in retry.
+    """Keep the default flash and retry limits, with explicit per-brand exceptions.
 
     Brand-specific max_retry_pages is not a new crawl. It is used by the
     existing same-run retry stage for already-discovered official listing URLs.
     Existing max_pages_per_stage (e.g. DoCLASSE) stays effective as before.
     """
     configured = int(meta.get('max_pages_per_stage', default))
+    if stage == 'flash':
+        configured = max(configured, int(meta.get('max_flash_pages', default)))
     if stage == 'retry':
         configured = max(configured, int(meta.get('max_retry_pages', default)))
     return min(16, max(default, configured))
@@ -427,6 +441,8 @@ def run(argv=None):
             meta = sources.get(bid, {'brand_name': active[bid]})
             old = pipe.rows.get(bid, {})
             urls = list(dict.fromkeys(meta.get('entry_urls', [])+recovery_urls(old))) if args.stage == 'flash' else retryable_urls(old)
+            # Python's stable sort keeps category/brand source order within each priority.
+            urls.sort(key=lambda url: not listing_order.newest(url, meta))
             try:
                 return scan.scan_brand(bid, meta, fetch, page_urls=urls, max_pages=page_budget(meta, args.max_pages, args.stage))
             except Exception as exc:
